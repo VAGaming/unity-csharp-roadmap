@@ -74,7 +74,7 @@
       const foot = [[cx, cy - b], [cx + a, cy], [cx, cy + b], [cx - a, cy]];
       const cast = foot.map(([x, y]) => [x + h * SHADOW[0], y + h * SHADOW[1]]);
       shade += `<path d="M${hull([...foot, ...cast]).map(p => p.join(' ')).join('L')}Z"/>`;
-      blocks += `<a href="${url(i)}" aria-label="Stage ${i + 1}: ${esc(stage.name)}">` +
+      blocks += `<a href="${url(i)}" aria-label="Stage ${i + 1}: ${esc(stage.name)}"><title>Stage ${i + 1}: ${esc(stage.name)}</title>` +
         `<path fill="${l}" d="M${cx - a} ${cy - h}L${cx} ${cy + b - h}V${cy + b}L${cx - a} ${cy}Z"/>` +
         `<path fill="${r}" d="M${cx} ${cy + b - h}L${cx + a} ${cy - h}V${cy}L${cx} ${cy + b}Z"/>` +
         `<path fill="${t}" stroke="rgba(255,255,255,.35)" d="M${cx} ${cy - b - h}L${cx + a} ${cy - h}L${cx} ${cy + b - h}L${cx - a} ${cy - h}Z"/></a>`;
@@ -107,8 +107,8 @@
     const n = STAGES.length, mL = W * .05, s = W * .9 / n, pw = s * .72, dep = Math.min(10, s * .12);
     const groundY = H - 18;
     const hudBottom = hud && !hud.hidden ? hud.offsetTop + hud.offsetHeight : 44;
-    // Leave room above the tallest platform for the capsule and the goal flag, clear of the HUD.
-    const hMax = Math.max(48, groundY - hudBottom - 50), hMin = Math.max(24, hMax * .16);
+    // Leave room above the tallest platform for the capsule, the goal flag and the "This page" marker, clear of the HUD.
+    const hMax = Math.max(48, groundY - hudBottom - 68), hMin = Math.max(24, hMax * .16);
     const hOf = i => hMin + (hMax - hMin) * i / (n - 1), xOf = i => mL + s * i + (s - pw) / 2;
     const hill = (base, amp, f, ph) => {
       let d = `M0 ${groundY}`;
@@ -120,16 +120,29 @@
     let plats = '';
     STAGES.forEach((stage, i) => {
       const [t, f, sd, tx] = GAME_COL[stateOf(i)], x = xOf(i), h = hOf(i), top = groundY - h;
-      plats += `<a href="${url(i)}" aria-label="Stage ${i + 1}: ${esc(stage.name)}">` +
-        `<path fill="${sd}" d="M${x + pw} ${top}l${dep} ${-dep}V${groundY - dep}L${x + pw} ${groundY}Z"/>` +
-        `<path fill="${t}" d="M${x} ${top}l${dep} ${-dep}h${pw}l${-dep} ${dep}Z"/>` +
-        `<rect x="${x}" y="${top}" width="${pw}" height="${h}" fill="${f}"/>` +
+      // On a stage page, outline that stage's platform so a click visibly lands somewhere new.
+      const ol = i === pageStage ? ' stroke="#fff" stroke-width="2.5" stroke-linejoin="round"' : '';
+      plats += `<a href="${url(i)}" aria-label="Stage ${i + 1}: ${esc(stage.name)}"><title>Stage ${i + 1}: ${esc(stage.name)}</title>` +
+        `<path fill="${sd}"${ol} d="M${x + pw} ${top}l${dep} ${-dep}V${groundY - dep}L${x + pw} ${groundY}Z"/>` +
+        `<path fill="${t}"${ol} d="M${x} ${top}l${dep} ${-dep}h${pw}l${-dep} ${dep}Z"/>` +
+        `<rect x="${x}" y="${top}" width="${pw}" height="${h}" fill="${f}"${ol}/>` +
         `<text class="num" x="${x + pw / 2}" y="${top + 18}" fill="${tx}">${i + 1}</text></a>`;
     });
     const last = n - 1, fx = xOf(last) + pw * .8, fy = groundY - hOf(last) - dep / 2;
     const flag = `<g aria-hidden="true"><path d="M${fx} ${fy}V${fy - 40}" stroke="#e6e7ea" stroke-width="2.5"/><path d="M${fx} ${fy - 40}l22 7l-22 7Z" fill="#e5484d"/></g>`;
     const cw = Math.min(18, pw * .4), ch = cw * 2, px = xOf(cur) + pw * (cur === last ? .36 : .5), py = groundY - hOf(cur) - dep / 2;
-    const hero = `<g aria-hidden="true"><ellipse cx="${px}" cy="${py}" rx="${cw * .75}" ry="2.5" fill="rgba(0,0,0,.3)"/><g class="hero">` +
+    let marker = '';
+    if (pageStage >= 0) {
+      // Sits above whatever is already on the platform: the capsule, the flag, or nothing.
+      const mx = xOf(pageStage) + pw / 2, top = groundY - hOf(pageStage) - dep;
+      let my = top - 10;
+      if (pageStage === cur) my = Math.min(my, py - ch - 10);
+      if (pageStage === last) my = Math.min(my, fy - 50);
+      marker = `<g aria-hidden="true">` + (s < 88
+        ? `<path d="M${mx - 7} ${my - 10}h14l-7 9Z" fill="#fff" stroke="#25272c" stroke-width="1.5"/>`
+        : `<text class="sel" x="${mx}" y="${my}">This page</text>`) + `</g>`;
+    }
+    const hero = `<g aria-hidden="true"><ellipse cx="${px}" cy="${py}" rx="${cw * .75}" ry="2.5" fill="rgba(0,0,0,.3)"/><g class="capsule">` +
       `<rect x="${px - cw / 2}" y="${py - ch}" width="${cw}" height="${ch}" rx="${cw / 2}" fill="url(#cap)"/>` +
       `<rect x="${px + cw * .02}" y="${py - ch + cw * .55}" width="${cw * .38}" height="${cw * .2}" rx="${cw * .1}" fill="#1c1d21"/></g></g>`;
     svg.innerHTML =
@@ -138,7 +151,7 @@
       `<rect width="${W}" height="${groundY}" fill="url(#gsky)"/>` +
       cloud(W * .14, hudBottom + 34, 16) + cloud(W * .47, hudBottom + 22, 12) + cloud(W * .74, hudBottom + 46, 14) +
       `<path d="${hill(H * .2, H * .04, .009, 1)}" fill="#86a9cb"/><path d="${hill(H * .1, H * .035, .014, 3)}" fill="#6a8fb5"/>` +
-      `<rect y="${groundY}" width="${W}" height="${H - groundY}" fill="#2f3238"/>` + plats + flag + hero;
+      `<rect y="${groundY}" width="${W}" height="${H - groundY}" fill="#2f3238"/>` + plats + flag + hero + marker;
   };
 
   const draw = () => {

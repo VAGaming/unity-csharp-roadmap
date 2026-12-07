@@ -87,6 +87,8 @@ button:hover{border-color:var(--mut)}
 .scene text.done{fill:#a9c9ff}
 .scene text.now{fill:#fff;font-weight:600}
 .scene text.num{stroke:none;font-weight:600;font-size:13px}
+.scene text.sel{fill:#fff;font-weight:600}
+.scene a:hover{filter:brightness(1.2)}
 .scene a:focus-visible path,.scene a:focus-visible rect{stroke:#fff;stroke-width:2}
 .tabs{position:absolute;top:0;left:max(5vw,16px);display:flex}
 .tabs button{min-height:44px;padding:0 16px;border:1px solid #34363c;border-top:0;border-radius:0;background:#1d1e22;color:#b5b8be;font:500 14px Inter,system-ui,sans-serif}
@@ -104,7 +106,7 @@ button:hover{border-color:var(--mut)}
 .hud-n{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}
 .hud-go{flex:none;display:flex;align-items:center;min-height:44px;padding:0 16px;background:#c62a2f;color:#fff;font-weight:600;text-decoration:none;border-radius:0 0 10px 0}
 .hud-go:hover{background:#a92226}
-.hero{animation:bob 1.2s ease-in-out infinite alternate}
+.capsule{animation:bob 1.2s ease-in-out infinite alternate}
 @keyframes bob{to{transform:translateY(-3px)}}
 
 /* stage state markers */
@@ -193,4 +195,4 @@ kbd{font:600 13px 'JetBrains Mono',monospace;border:1px solid var(--rule);border
   .stack td{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px;border:0;padding:3px 0;white-space:normal}
   .stack td::before{content:attr(data-l);color:var(--mut);font-weight:500}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.giz.pop{animation:none}.hero{animation:none}.bar i{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.giz.pop{animation:none}.capsule{animation:none}.bar i{transition:none}}
