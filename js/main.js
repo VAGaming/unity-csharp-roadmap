@@ -149,9 +149,10 @@
     let plats = '', contact = '';
     STAGES.forEach((stage, i) => {
       const [t, f, sd, tx] = GAME_COL[stateOf(i)], x = xOf(i), h = hOf(i), top = groundY - h;
-      // Light comes from the left, so each block shades the ground to its right, across the ground's depth.
-      const L = Math.min((s - pw) * .85, h * .5);
-      contact += `<path d="M${x + pw} ${groundY}l${3 * dep} ${-3 * dep}h${L}l${-3 * dep} ${3 * dep}Z"/>`;
+      // Light comes from the left, so each block shades the ground to its right. The shadow is exactly as deep as the
+      // block (front edge to back edge), and taller blocks cast longer ones, stopping short of the next block.
+      const L = Math.min((s - pw) * .9, h * .4);
+      contact += `<path d="M${x + pw} ${groundY}l${dep} ${-dep}h${L}l${-dep} ${dep}Z"/>`;
       // On a stage page, outline that stage's platform so a click visibly lands somewhere new.
       const ol = i === pageStage ? ' stroke="#fff" stroke-width="2.5" stroke-linejoin="round"' : '';
       plats += `<a href="${url(i)}" aria-label="Stage ${i + 1}: ${esc(stage.name)}"><title>Stage ${i + 1}: ${esc(stage.name)}</title>` +
