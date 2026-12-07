@@ -4,125 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Unity C# Developer Roadmap</title>
+<meta name="description" content="A seven-stage roadmap for becoming a Unity C# game developer, from your first line of C# to a job offer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<style>
-/* VOICE everyday learning: a practical field guide, plain and encouraging
-   IDEA the Unity Scene view: the roadmap is a staircase of cubes on the grid, the transform gizmo marks where you are
-   PICTURE iso staircase of seven cubes; done = blue, current = lit and selected with the gizmo, ahead = unlit; driven by your ticks
-   COLOUR white or near-black ground, charcoal scene band, gizmo red X, green Y, blue Z; blue leads for progress, red marks "you are here"
-   TYPE Archivo 800 for titles + Inter (the editor's own face) + JetBrains Mono for code
-   LAYOUT laptop: nav row, title left with progress readout right, full-width scene band, then stage bands of checklist beside a panel; phone: title, scene, readout, one column */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16171a);--ink:light-dark(#121317,#ececee);--mut:light-dark(#575b63,#a3a7af);--rule:light-dark(#e3e4e7,#2b2d32);--panel:light-dark(#f3f4f6,#1f2125);--blue:light-dark(#1a5fd0,#6fa8ff);--red:light-dark(#c62a2f,#ff6b6f);--green:light-dark(#2b7f37,#5cc66a);--scene:#25272c}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Archivo,Inter,system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
-h1{font-size:clamp(34px,5vw,52px);font-weight:800}
-h2{font-size:clamp(26px,3.2vw,36px);font-weight:800}
-h3{font-size:18px;font-weight:600;letter-spacing:0}
-p{margin:0 0 12px}
-a{color:var(--blue);text-underline-offset:3px}
-code{font:.9em 'JetBrains Mono',ui-monospace,monospace;background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
-button{font:600 15px Inter,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
-button:hover{border-color:var(--mut)}
-:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 50%,transparent);outline-offset:2px}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.top{display:flex;align-items:center;gap:20px;padding-block:6px;border-bottom:1px solid var(--rule);background:var(--bg)}
-.brand{display:flex;align-items:center;gap:8px;flex:none;font:600 16px Archivo,Inter,sans-serif;color:var(--ink);text-decoration:none}
-.links{flex:1;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
-.links a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 10px;border-radius:6px;color:var(--mut);text-decoration:none;font-size:14px;font-weight:500}
-.links a:hover{color:var(--ink);background:var(--panel)}
-.intro{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px clamp(24px,4vw,64px);align-items:end}
-.lead{font-size:18px;color:var(--mut);max-width:62ch;margin:18px 0 0}
-.prog{background:var(--panel);border-radius:12px;padding:18px 20px}
-.prog .pct{font:800 clamp(44px,5vw,60px)/1 Archivo,Inter,sans-serif;letter-spacing:-.03em;margin:0}
-.bar{height:10px;border-radius:5px;background:color-mix(in srgb,var(--blue) 18%,transparent);overflow:hidden;margin:12px 0 10px}
-.bar i{display:block;height:100%;width:0;background:var(--blue);transition:width .4s}
-.prog p{margin:0 0 4px;font-size:15px}
-.prog .row{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-top:12px}
-.prog small{color:var(--mut);font-size:13px}
-.scene{position:relative;height:clamp(290px,40vw,440px);background:var(--scene)}
-.scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.scene text{font:500 14px Inter,system-ui,sans-serif;text-anchor:middle;paint-order:stroke;stroke:var(--scene);stroke-width:4px}
-.scene text.todo{fill:#a4a8b0}
-.scene text.done{fill:#a9c9ff}
-.scene text.now{fill:#fff;font-weight:600}
-.scene a:focus-visible path{stroke:#fff;stroke-width:2}
-.tabs{position:absolute;top:0;left:max(5vw,16px);display:flex;font-size:13px;color:#b5b8be;pointer-events:none}
-.tabs span{padding:6px 14px;background:#1d1e22;border:1px solid #34363c;border-top:0}
-.tabs span:first-child{background:#33363c;color:#fff}
-.giz.pop{animation:drop .5s ease-out}
-@keyframes drop{from{transform:translateY(-16px);opacity:0}}
-.stage{border-top:1px solid var(--rule)}
-.stage>.wrap,.split{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px clamp(24px,4vw,64px)}
-.sh{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 18px}
-.sh p:last-child{max-width:68ch;margin:14px 0 0;font-size:17px}
-.cube{width:56px;height:56px;grid-row:span 3;--ct:#5b5e66;--cl:#43464d;--cr:#36383e}
-.cube.sm{width:26px;height:26px}
-[data-state=done] .cube{--ct:#7fb2ff;--cl:#3f7fe0;--cr:#2c5fb0}
-[data-state=now] .cube,.cube.sm{--ct:#eceef1;--cl:#b7bbc2;--cr:#8b8f97}
-.meta{font-size:14px;color:var(--mut);margin:4px 0 8px}
-.here,.fin{display:none;font-weight:600;margin-left:8px}
-.here{color:var(--red)}
-.fin{color:var(--green)}
-[data-state=now] .here,[data-state=done] .fin{display:inline}
-.count{font:500 14px Inter,sans-serif;color:var(--mut);margin-left:8px}
-.checks{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--rule)}
-.checks li{border-bottom:1px solid var(--rule)}
-.checks label{display:flex;gap:12px;align-items:flex-start;padding:11px 2px;min-height:44px;cursor:pointer}
-.checks input{appearance:none;flex:none;width:22px;height:22px;margin:1px 0 0;border:2px solid var(--mut);border-radius:5px;display:grid;place-content:center;cursor:pointer;background:var(--bg)}
-.checks input:checked{background:var(--blue);border-color:var(--blue)}
-.checks input:checked::after{content:"";width:6px;height:11px;border:solid var(--bg);border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
-.checks input:checked+span{color:var(--mut)}
-.panel{background:var(--panel);border-radius:12px;padding:20px 22px;align-self:start}
-.panel h3{margin:0 0 6px}
-.panel p{margin:0 0 18px}
-.panel ul{margin:0 0 4px;padding-left:18px}
-.panel li{margin:6px 0}
-.panel .tip{font-size:15px;color:var(--mut);margin:14px 0 0}
-.tracks{grid-column:1/-1}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:1px solid var(--rule)}
-th{font-size:14px;color:var(--mut);font-weight:600}
-td:first-child{font-weight:600;white-space:nowrap}
-.codebox{background:#1c1d21;color:#e6e7ea;border-radius:12px;overflow:hidden;align-self:start}
-.codebar{display:flex;justify-content:space-between;align-items:center;padding-left:16px;background:#2a2c31;color:#b5b8be;font:13px 'JetBrains Mono',monospace}
-.codebar button{background:transparent;color:#fff;border:0;border-left:1px solid #3a3c42;border-radius:0}
-pre{margin:0;padding:16px 18px;overflow-x:auto;font:14px/1.6 'JetBrains Mono',ui-monospace,monospace}
-pre .k{color:#7fb2ff}
-pre .t{color:#5fd0c5}
-pre .s{color:#e9b872}
-pre .c{color:#8a8f98}
-.notes{margin:0;padding-left:22px}
-.notes li{margin:0 0 10px}
-.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,64px);margin-top:24px}
-.qa div{border-top:1px solid var(--rule);padding:16px 0 8px}
-.qa h3{margin-bottom:8px}
-.end{background:var(--scene);color:#ececee}
-.end a{color:#8fbaff}
-.end code{background:#33363c}
-.end ol{padding-left:22px;max-width:62ch}
-.end li{margin:0 0 10px}
-.foot{border-top:1px solid #3a3c42;margin-top:40px;padding-top:20px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;color:#a4a8b0;font-size:14px}
-@media(min-width:900px){.top{position:sticky;top:0;z-index:5}}
-@media(max-width:760px){.intro,.stage>.wrap,.split,.qa{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){.top{flex-wrap:wrap;gap:0}.brand{min-height:40px}.links{flex-basis:100%;margin-inline:-10px}}
-@media(max-width:600px){.hero{display:flex;flex-direction:column}.intro{display:contents}.ttl{order:0;padding:24px 16px 20px}.scene{order:1}.prog{order:2;margin:16px}.sh{grid-template-columns:minmax(0,1fr)}.cube{grid-row:auto;width:44px;height:44px;margin-bottom:8px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px;border:0;padding:3px 0;white-space:normal}.stack td::before{content:attr(data-l);color:var(--mut);font-weight:500}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.giz.pop{animation:none}.bar i{transition:none}}
-</style>
+<link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-root="">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cube" viewBox="0 0 40 40"><path d="M20 3 37 11.5 20 20 3 11.5Z" fill="var(--ct)" stroke="rgba(0,0,0,.18)" stroke-width=".8"/><path d="M3 11.5 20 20V37.5L3 29Z" fill="var(--cl)"/><path d="M37 11.5 20 20V37.5L37 29Z" fill="var(--cr)"/></symbol></svg>
 
-<nav class="top band" aria-label="Sections">
-  <a class="brand" href="#top"><svg class="cube sm" aria-hidden="true"><use href="#cube"/></svg>Unity C# roadmap</a>
+<nav class="top band" aria-label="Stages">
+  <a class="brand" href="index.html"><svg class="cube sm" aria-hidden="true"><use href="#cube"/></svg>Unity C# roadmap</a>
   <div class="links">
-    <a href="#s1">C#</a><a href="#s2">Editor</a><a href="#s3">Scripting</a><a href="#code">First script</a><a href="#s4">Small games</a><a href="#s5">Architecture</a><a href="#s6">Specialize</a><a href="#s7">Portfolio</a><a href="#interview">Interview</a><a href="#start">Start tonight</a>
+    <a href="stages/csharp.html">C#</a><a href="stages/editor.html">Editor</a><a href="stages/scripting.html">Scripting</a><a href="stages/small-games.html">Small games</a><a href="stages/architecture.html">Architecture</a><a href="stages/specialize.html">Specialize</a><a href="stages/portfolio.html">Portfolio</a><a href="#start">Start tonight</a>
   </div>
 </nav>
 
@@ -130,514 +24,116 @@ pre .c{color:#8a8f98}
   <div class="band intro wrap">
     <div class="ttl">
       <h1>Become a Unity C# game developer</h1>
-      <p class="lead">Seven stages from your first line of C# to a job offer. Each one has the skills to tick off, a project to finish and the sign that you're ready to move on. At about 10 hours a week, plan on 9 to 14 months before you start applying.</p>
+      <p class="lead">Seven stages from your first line of C# to a job offer. Each stage has its own page with the skills to tick off, a week-by-week plan, code for the key ideas, a project brief and the mistakes to avoid. At about 10 hours a week, plan on 9 to 14 months before you start applying.</p>
     </div>
     <div class="prog" aria-live="polite">
       <p class="pct"><span id="pct">0</span>%</p>
       <div class="bar"><i id="bar"></i></div>
       <p id="ptext">0 skills ticked</p>
-      <p>Now on <a id="now" href="#s1">Stage 1</a></p>
+      <p>Now on <a id="now" href="stages/csharp.html">Stage 1</a></p>
       <div class="row"><small>Ticks are saved in this browser only.</small><button id="reset" type="button">Reset progress</button></div>
     </div>
   </div>
   <div class="scene">
-    <svg id="scn" role="img" aria-label="The seven stages drawn as a staircase of cubes. Blue cubes are finished, the lit cube with the move gizmo is your current stage."></svg>
+    <svg id="scn" role="img" aria-label="The seven stages drawn as a staircase of cubes. Blue cubes are finished, the lit cube with the move gizmo is your current stage. Each cube links to its stage page."></svg>
     <div class="tabs" aria-hidden="true"><span>Scene</span><span>Game</span></div>
   </div>
 </header>
 
-<main>
-<section class="stage band" id="s1" data-name="C# fundamentals" data-short="C# basics">
+<main class="band">
  <div class="wrap">
-  <div class="sh">
-   <svg class="cube" aria-hidden="true"><use href="#cube"/></svg>
-   <p class="meta">Stage 1 of 7, about 4–6 weeks<span class="here">You are here</span><span class="fin">Done</span></p>
-   <h2>Learn C# on its own before you open Unity</h2>
-   <p>Most beginners stall because they learn the language and the engine at the same time. A few weeks of plain console programs make every Unity tutorial afterwards far easier, because you read the code instead of copying it.</p>
-  </div>
-  <div>
-   <h3>Skills <span class="count"></span></h3>
-   <ul class="checks">
-    <li><label><input type="checkbox" id="c1-1"><span>Install the .NET SDK and an editor: Visual Studio Community, Rider (free for non-commercial use) or VS Code with the C# Dev Kit</span></label></li>
-    <li><label><input type="checkbox" id="c1-2"><span>Variables and types: <code>int</code>, <code>float</code>, <code>bool</code>, <code>string</code>, casting</span></label></li>
-    <li><label><input type="checkbox" id="c1-3"><span>Control flow: <code>if</code>, <code>switch</code>, <code>for</code>, <code>foreach</code>, <code>while</code></span></label></li>
-    <li><label><input type="checkbox" id="c1-4"><span>Methods: parameters, return values, overloads, <code>out</code> and <code>ref</code></span></label></li>
-    <li><label><input type="checkbox" id="c1-5"><span>Classes and objects: fields, properties, constructors, <code>public</code> vs <code>private</code>, <code>static</code></span></label></li>
-    <li><label><input type="checkbox" id="c1-6"><span>Inheritance, interfaces, abstract classes and polymorphism</span></label></li>
-    <li><label><input type="checkbox" id="c1-7"><span>Value types vs reference types: <code>struct</code> vs <code>class</code>, and <code>null</code></span></label></li>
-    <li><label><input type="checkbox" id="c1-8"><span>Collections and generics: arrays, <code>List&lt;T&gt;</code>, <code>Dictionary&lt;TKey,TValue&gt;</code>, simple LINQ</span></label></li>
-    <li><label><input type="checkbox" id="c1-9"><span>Delegates, <code>Action</code> and <code>Func</code>, events, and stepping through exceptions in the debugger</span></label></li>
-   </ul>
-  </div>
-  <aside class="panel">
-   <h3>Build this</h3>
-   <p>A console guess-the-number game with a high-score file, then a small text adventure with rooms as classes and the inventory as a <code>List</code>.</p>
-   <h3>You're ready when</h3>
-   <p>You can write a 200-line program with three or four classes without following a tutorial line by line.</p>
-   <h3>Learn from</h3>
-   <ul>
-    <li><a href="https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/">A tour of C#</a> on Microsoft Learn</li>
-    <li><a href="https://exercism.org/tracks/csharp">Exercism's C# track</a>, free exercises with mentor feedback</li>
-   </ul>
-   <p class="tip">Unity 6 compiles C# 9 by default, so newer syntax such as file-scoped namespaces won't work in Unity scripts. Learn it anyway; just check before using it there.</p>
-  </aside>
+  <h2>The seven stages</h2>
+  <ol class="stagelist">
+   <li data-stage="1">
+    <svg class="cube" aria-hidden="true"><use href="#cube"/></svg>
+    <div>
+     <p class="meta">Stage 1 of 7, about 4–6 weeks<span class="here">You are here</span><span class="fin">Done</span></p>
+     <h3><a href="stages/csharp.html">Learn C# on its own before you open Unity</a></h3>
+     <p>Console programs first: types, methods, classes, interfaces, collections and events. Every Unity tutorial gets easier once you can read the code instead of copying it.</p>
+    </div>
+    <p class="count"></p>
+   </li>
+   <li data-stage="2">
+    <svg class="cube" aria-hidden="true"><use href="#cube"/></svg>
+    <div>
+     <p class="meta">Stage 2 of 7, about 2–3 weeks<span class="here">You are here</span><span class="fin">Done</span></p>
+     <h3><a href="stages/editor.html">Get fluent in the Unity Editor</a></h3>
+     <p>Scenes, GameObjects, components, prefabs, lighting, packages and builds. Most of Unity is configured in the Inspector, with code filling the gaps.</p>
+    </div>
+    <p class="count"></p>
+   </li>
+   <li data-stage="3">
+    <svg class="cube" aria-hidden="true"><use href="#cube"/></svg>
+    <div>
+     <p class="meta">Stage 3 of 7, about 6–8 weeks<span class="here">You are here</span><span class="fin">Done</span></p>
+     <h3><a href="stages/scripting.html">Make things move, collide and respond with MonoBehaviours</a></h3>
+     <p>The core of the job: the lifecycle, input, physics, spawning, coroutines and UI, with your first real script explained line by line.</p>
+    </div>
+    <p class="count"></p>
+   </li>
+   <li data-stage="4">
+    <svg class="cube" aria-hidden="true"><use href="#cube"/></svg>
+    <div>
+     <p class="meta">Stage 4 of 7, about 2–3 months<span class="here">You are here</span><span class="fin">Done</span></p>
+     <h3><a href="stages/small-games.html">Finish small games instead of starting a big one</a></h3>
+     <p>Three tiny games with menus, saving and builds, a game jam, and real players on itch.io. Finishing is a skill of its own.</p>
+    </div>
+    <p class="count"></p>
+   </li>
+   <li data-stage="5">
+    <svg class="cube" aria-hidden="true"><use href="#cube"/></svg>
+    <div>
+     <p class="meta">Stage 5 of 7, about 2–3 months<span class="here">You are here</span><span class="fin">Done</span></p>
+     <h3><a href="stages/architecture.html">Write code that survives a bigger project</a></h3>
+     <p>Git, ScriptableObjects, events, state machines, pooling, the Profiler and tests: the habits that separate hobby code from studio code.</p>
+    </div>
+    <p class="count"></p>
+   </li>
+   <li data-stage="6">
+    <svg class="cube" aria-hidden="true"><use href="#cube"/></svg>
+    <div>
+     <p class="meta">Stage 6 of 7, about 2–4 months<span class="here">You are here</span><span class="fin">Done</span></p>
+     <h3><a href="stages/specialize.html">Pick one specialty and go deep</a></h3>
+     <p>Gameplay, tools, graphics, mobile, multiplayer, performance, XR or non-game work. Choose one and build a project that proves it.</p>
+    </div>
+    <p class="count"></p>
+   </li>
+   <li data-stage="7">
+    <svg class="cube" aria-hidden="true"><use href="#cube"/></svg>
+    <div>
+     <p class="meta">Stage 7 of 7, ongoing<span class="here">You are here</span><span class="fin">Done</span></p>
+     <h3><a href="stages/portfolio.html">Show finished work and get hired</a></h3>
+     <p>A portfolio people can play in one click, clean repos, a one-page resume, take-home practice and twelve interview questions with answers.</p>
+    </div>
+    <p class="count"></p>
+   </li>
+  </ol>
  </div>
-</section>
-
-<section class="stage band" id="s2" data-name="the Unity Editor" data-short="Editor">
- <div class="wrap">
-  <div class="sh">
-   <svg class="cube" aria-hidden="true"><use href="#cube"/></svg>
-   <p class="meta">Stage 2 of 7, about 2–3 weeks<span class="here">You are here</span><span class="fin">Done</span></p>
-   <h2>Get fluent in the Unity Editor</h2>
-   <p>Unity is mostly components you configure in the Inspector, with code filling the gaps. Knowing where everything lives means you write less code and find bugs faster.</p>
-  </div>
-  <div>
-   <h3>Skills <span class="count"></span></h3>
-   <ul class="checks">
-    <li><label><input type="checkbox" id="c2-1"><span>Install Unity Hub and the newest Unity 6 LTS, with Web Build Support and your desktop platform</span></label></li>
-    <li><label><input type="checkbox" id="c2-2"><span>Pick your IDE under Preferences &gt; External Tools so scripts open in it with debugging</span></label></li>
-    <li><label><input type="checkbox" id="c2-3"><span>The core windows: Scene, Game, Hierarchy, Project, Inspector, Console</span></label></li>
-    <li><label><input type="checkbox" id="c2-4"><span>GameObjects, components and the Transform: parent and child, local vs world space</span></label></li>
-    <li><label><input type="checkbox" id="c2-5"><span>Prefabs, prefab variants and nested prefabs</span></label></li>
-    <li><label><input type="checkbox" id="c2-6"><span>Cameras, lights and materials in URP, the default pipeline for new projects</span></label></li>
-    <li><label><input type="checkbox" id="c2-7"><span>Play mode: edits made while playing are lost when you stop, so set a Playmode tint under Preferences &gt; Colors</span></label></li>
-    <li><label><input type="checkbox" id="c2-8"><span>Package Manager: Input System, Cinemachine, and TextMeshPro (now part of uGUI)</span></label></li>
-    <li><label><input type="checkbox" id="c2-9"><span>Build and run for desktop and for Web (called WebGL before Unity 6)</span></label></li>
-   </ul>
-  </div>
-  <aside class="panel">
-   <h3>Build this</h3>
-   <p>A small walkable diorama: ProBuilder shapes or terrain, a few prefabs you made, lighting, a Cinemachine camera and Unity's free Starter Assets character.</p>
-   <h3>You're ready when</h3>
-   <p>You can set up a scene from an empty project without a video playing beside you.</p>
-   <h3>Learn from</h3>
-   <ul>
-    <li><a href="https://learn.unity.com/pathway/unity-essentials">Unity Essentials pathway</a> on Unity Learn</li>
-    <li><a href="https://docs.unity3d.com/Manual/index.html">Unity Manual</a></li>
-    <li><a href="https://docs.unity.com/en-us/hub">Unity Hub install guide</a>; the download asks you to sign in with a free Unity account</li>
-   </ul>
-  </aside>
- </div>
-</section>
-
-<section class="stage band" id="s3" data-name="Unity scripting" data-short="Scripting">
- <div class="wrap">
-  <div class="sh">
-   <svg class="cube" aria-hidden="true"><use href="#cube"/></svg>
-   <p class="meta">Stage 3 of 7, about 6–8 weeks<span class="here">You are here</span><span class="fin">Done</span></p>
-   <h2>Make things move, collide and respond with MonoBehaviours</h2>
-   <p>This is the core of the job. Every gameplay feature is a script the engine calls at the right moment, so learn exactly when Unity calls what.</p>
-  </div>
-  <div>
-   <h3>Skills <span class="count"></span></h3>
-   <ul class="checks">
-    <li><label><input type="checkbox" id="c3-1"><span>Lifecycle order: <code>Awake</code>, <code>OnEnable</code>, <code>Start</code>, <code>Update</code>, <code>FixedUpdate</code>, <code>LateUpdate</code>, <code>OnDisable</code>, <code>OnDestroy</code></span></label></li>
-    <li><label><input type="checkbox" id="c3-2"><span><code>[SerializeField]</code> private fields instead of public fields</span></label></li>
-    <li><label><input type="checkbox" id="c3-3"><span><code>GetComponent</code>, caching references in <code>Awake</code>, <code>[RequireComponent]</code></span></label></li>
-    <li><label><input type="checkbox" id="c3-4"><span><code>Time.deltaTime</code> for movement that's the same at any frame rate</span></label></li>
-    <li><label><input type="checkbox" id="c3-5"><span>Input System actions: Move, Jump, Look, on keyboard and gamepad</span></label></li>
-    <li><label><input type="checkbox" id="c3-6"><span>Rigidbody, colliders, <code>OnCollisionEnter</code> vs <code>OnTriggerEnter</code> (one side needs a Rigidbody)</span></label></li>
-    <li><label><input type="checkbox" id="c3-7"><span><code>Physics.Raycast</code> with layer masks for shooting and ground checks</span></label></li>
-    <li><label><input type="checkbox" id="c3-8"><span><code>Instantiate</code>, <code>Destroy</code> and simple spawners</span></label></li>
-    <li><label><input type="checkbox" id="c3-9"><span>Coroutines and <code>Awaitable</code> for delays and timed sequences</span></label></li>
-    <li><label><input type="checkbox" id="c3-10"><span>UI with uGUI or UI Toolkit (health bar, score, pause menu), plus <code>Animator</code> and <code>AudioSource</code></span></label></li>
-   </ul>
-  </div>
-  <aside class="panel">
-   <h3>Build this</h3>
-   <p>A top-down arena shooter: move and aim, shoot, enemies spawn in waves, score, game over and restart.</p>
-   <h3>You're ready when</h3>
-   <p>You can explain why physics code goes in <code>FixedUpdate</code>, and your game plays the same at 30 and 144 fps.</p>
-   <h3>Learn from</h3>
-   <ul>
-    <li><a href="https://learn.unity.com/pathway/junior-programmer">Junior Programmer pathway</a> on Unity Learn</li>
-    <li><a href="https://docs.unity3d.com/ScriptReference/">Scripting API reference</a></li>
-    <li><a href="https://catlikecoding.com/unity/tutorials/">Catlike Coding tutorials</a>, start with the basics series</li>
-   </ul>
-  </aside>
- </div>
-</section>
-
-<section class="band" id="code" style="border-top:1px solid var(--rule)">
- <div class="wrap">
-  <h2>Your first real script, line by line</h2>
-  <p class="lead">Create a Universal 3D project, add a Plane and a Cube, save this as <code>PlayerMover.cs</code> (Unity needs the file name to match the class name), drag it onto the Cube and press Play. Move with WASD, the arrow keys or a gamepad stick.</p>
-  <div class="split" style="margin-top:24px">
-   <div class="codebox">
-    <div class="codebar"><span>PlayerMover.cs</span><button class="copy" type="button" data-for="mover">Copy</button></div>
-<pre><code id="mover" data-hl>using UnityEngine;
-using UnityEngine.InputSystem;
-
-[RequireComponent(typeof(Rigidbody))]
-public class PlayerMover : MonoBehaviour
-{
-    [SerializeField] float speed = 6f;
-
-    Rigidbody body;
-    InputAction move;
-    Vector2 input;
-
-    void Awake()
-    {
-        body = GetComponent&lt;Rigidbody&gt;();
-        move = InputSystem.actions.FindAction("Move");
-    }
-
-    void Update()
-    {
-        input = move.ReadValue&lt;Vector2&gt;();
-    }
-
-    void FixedUpdate()
-    {
-        Vector3 direction = new Vector3(input.x, 0f, input.y);
-        body.linearVelocity = direction * speed + Vector3.up * body.linearVelocity.y;
-    }
-}</code></pre>
-   </div>
-   <div>
-    <ol class="notes">
-     <li><code>[RequireComponent]</code> adds a Rigidbody when you attach the script and stops it being removed by mistake.</li>
-     <li><code>[SerializeField]</code> shows a private field in the Inspector, so you can tune <code>speed</code> while the game runs.</li>
-     <li><code>Awake</code> looks things up once. Calling <code>GetComponent</code> every frame is a classic beginner cost.</li>
-     <li><code>InputSystem.actions</code> is the project-wide action asset that new Unity 6 projects include, with Move already bound to keys and sticks.</li>
-     <li><code>Update</code> runs once per rendered frame, so read input there.</li>
-     <li><code>FixedUpdate</code> runs on the physics step, 50 times a second by default, so change velocity there. Keeping the old y velocity lets gravity still work.</li>
-     <li>Unity 6 renamed <code>velocity</code> to <code>linearVelocity</code>. Older tutorials use the old name.</li>
-    </ol>
-    <p>If the cube tips over as it slides, tick Freeze Rotation X and Z under the Rigidbody's Constraints.</p>
-   </div>
-  </div>
- </div>
-</section>
-
-<section class="stage band" id="s4" data-name="small finished games" data-short="Small games">
- <div class="wrap">
-  <div class="sh">
-   <svg class="cube" aria-hidden="true"><use href="#cube"/></svg>
-   <p class="meta">Stage 4 of 7, about 2–3 months<span class="here">You are here</span><span class="fin">Done</span></p>
-   <h2>Finish small games instead of starting a big one</h2>
-   <p>Finishing is its own skill: menus, restarts, saving, builds and the last 10% of bugs. Three tiny games you completed teach more, and impress more, than one ambitious project stuck at 40%.</p>
-  </div>
-  <div>
-   <h3>Skills <span class="count"></span></h3>
-   <ul class="checks">
-    <li><label><input type="checkbox" id="c4-1"><span>Finish a brick-breaker style game in under two weeks</span></label></li>
-    <li><label><input type="checkbox" id="c4-2"><span>Finish a 2D platformer with three levels, tilemaps and checkpoints</span></label></li>
-    <li><label><input type="checkbox" id="c4-3"><span>Finish a phone-sized game, an endless runner or a puzzle, with touch input</span></label></li>
-    <li><label><input type="checkbox" id="c4-4"><span>Give every game a main menu, pause, settings and a game-over loop</span></label></li>
-    <li><label><input type="checkbox" id="c4-5"><span>Save progress as JSON with <code>JsonUtility</code>, and settings with <code>PlayerPrefs</code></span></label></li>
-    <li><label><input type="checkbox" id="c4-6"><span>Add game feel: screen shake, particles, hit pause, sound, eased UI</span></label></li>
-    <li><label><input type="checkbox" id="c4-7"><span>Enter a game jam and submit something, however rough</span></label></li>
-    <li><label><input type="checkbox" id="c4-8"><span>Publish Web builds on itch.io and watch five people play without helping them</span></label></li>
-   </ul>
-  </div>
-  <aside class="panel">
-   <h3>Build this</h3>
-   <p>Three complete games, each scoped so you can finish it in two to four weeks.</p>
-   <h3>You're ready when</h3>
-   <p>Strangers have played your games from title screen to ending, and you fixed what confused them.</p>
-   <h3>Learn from</h3>
-   <ul>
-    <li><a href="https://itch.io/jams">itch.io jams</a>, a new one starts almost every day</li>
-    <li><a href="https://globalgamejam.org/">Global Game Jam</a>, yearly, in person and online</li>
-    <li><a href="https://ldjam.com/">Ludum Dare</a></li>
-   </ul>
-   <p class="tip">If a Web build shows a blank page on itch.io, turn on Decompression Fallback under Player Settings &gt; Publishing Settings.</p>
-  </aside>
- </div>
-</section>
-
-<section class="stage band" id="s5" data-name="architecture and tools" data-short="Architecture">
- <div class="wrap">
-  <div class="sh">
-   <svg class="cube" aria-hidden="true"><use href="#cube"/></svg>
-   <p class="meta">Stage 5 of 7, about 2–3 months<span class="here">You are here</span><span class="fin">Done</span></p>
-   <h2>Write code that survives a bigger project</h2>
-   <p>Small games tolerate messy code; bigger ones don't. This stage separates hobby code from what a studio expects to see in a code review.</p>
-  </div>
-  <div>
-   <h3>Skills <span class="count"></span></h3>
-   <ul class="checks">
-    <li><label><input type="checkbox" id="c5-1"><span>Git with the Unity <code>.gitignore</code> and Git LFS for art and audio, or Unity Version Control</span></label></li>
-    <li><label><input type="checkbox" id="c5-2"><span>ScriptableObjects for data: items, enemy stats, level settings</span></label></li>
-    <li><label><input type="checkbox" id="c5-3"><span>C# events and UnityEvents so systems don't reference each other directly</span></label></li>
-    <li><label><input type="checkbox" id="c5-4"><span>State machines for player states and enemy AI</span></label></li>
-    <li><label><input type="checkbox" id="c5-5"><span>Object pooling with <code>UnityEngine.Pool.ObjectPool&lt;T&gt;</code></span></label></li>
-    <li><label><input type="checkbox" id="c5-6"><span>When a singleton is fine (audio, saving) and when it hides dependencies</span></label></li>
-    <li><label><input type="checkbox" id="c5-7"><span>Assembly definitions to cut compile times and enforce boundaries</span></label></li>
-    <li><label><input type="checkbox" id="c5-8"><span>The Profiler: find spikes and garbage allocated in <code>Update</code></span></label></li>
-    <li><label><input type="checkbox" id="c5-9"><span>Edit-mode and play-mode tests with the Unity Test Framework</span></label></li>
-    <li><label><input type="checkbox" id="c5-10"><span>Addressables for loading content on demand</span></label></li>
-   </ul>
-  </div>
-  <aside class="panel">
-   <h3>Build this</h3>
-   <p>Refactor your best stage-4 game: data in ScriptableObjects, pooled projectiles, a state machine for enemies, tests for one system, and a Profiler capture showing steady frame times on your target device.</p>
-   <h3>You're ready when</h3>
-   <p>Adding a new enemy type means creating an asset, not editing five scripts.</p>
-   <h3>Learn from</h3>
-   <ul>
-    <li><a href="https://gameprogrammingpatterns.com/">Game Programming Patterns</a> by Robert Nystrom, free online</li>
-    <li><a href="https://docs.unity3d.com/Manual/Profiler.html">The Profiler</a> in the Unity Manual</li>
-    <li><a href="https://github.com/github/gitignore/blob/main/Unity.gitignore">GitHub's Unity .gitignore</a></li>
-   </ul>
-  </aside>
- </div>
-</section>
-
-<section class="stage band" id="s6" data-name="a specialty" data-short="Specialize">
- <div class="wrap">
-  <div class="sh">
-   <svg class="cube" aria-hidden="true"><use href="#cube"/></svg>
-   <p class="meta">Stage 6 of 7, about 2–4 months<span class="here">You are here</span><span class="fin">Done</span></p>
-   <h2>Pick one specialty and go deep</h2>
-   <p>Junior job ads ask for a solid general base plus one thing you're clearly good at. Choose the track that matches the games or companies you want to work for.</p>
-  </div>
-  <div>
-   <h3>Skills <span class="count"></span></h3>
-   <ul class="checks">
-    <li><label><input type="checkbox" id="c6-1"><span>Pick one track from the table and write down why it fits the jobs you want</span></label></li>
-    <li><label><input type="checkbox" id="c6-2"><span>Read the manual for that track's main packages end to end</span></label></li>
-    <li><label><input type="checkbox" id="c6-3"><span>Build one polished project that shows only that skill</span></label></li>
-    <li><label><input type="checkbox" id="c6-4"><span>Write a short breakdown, a post or a video, of how and why you built it</span></label></li>
-   </ul>
-  </div>
-  <aside class="panel">
-   <h3>Build this</h3>
-   <p>The proof project in your track's row below.</p>
-   <h3>You're ready when</h3>
-   <p>You can talk for ten minutes about the trade-offs in that project without notes.</p>
-   <h3>Learn from</h3>
-   <ul>
-    <li><a href="https://catlikecoding.com/unity/tutorials/">Catlike Coding</a> rendering and procedural series</li>
-    <li>The Unity Manual pages for your track's packages</li>
-   </ul>
-  </aside>
-  <div class="tracks">
-   <table class="stack">
-    <thead><tr><th>Track</th><th>What you learn</th><th>Proof project</th></tr></thead>
-    <tbody>
-     <tr><td data-l="Track">Gameplay</td><td data-l="Learn">Character controllers, Cinemachine cameras, combat, NavMesh AI</td><td data-l="Proof">A tight character, camera and controls demo with one boss fight</td></tr>
-     <tr><td data-l="Track">Tools</td><td data-l="Learn">Editor scripting, custom inspectors, EditorWindow, UI Toolkit</td><td data-l="Proof">A level-building tool someone else can use without asking you</td></tr>
-     <tr><td data-l="Track">Graphics</td><td data-l="Learn">URP, Shader Graph, HLSL, VFX Graph, lighting</td><td data-l="Proof">A shader pack with a short breakdown for each effect</td></tr>
-     <tr><td data-l="Track">Mobile</td><td data-l="Learn">Touch input, IL2CPP builds, profiling on a real phone, battery and heat</td><td data-l="Proof">A game live on a store, or a build with on-device Profiler captures</td></tr>
-     <tr><td data-l="Track">Multiplayer</td><td data-l="Learn">Netcode for GameObjects, Relay and Lobby, client-side prediction</td><td data-l="Proof">A 2–4 player online co-op prototype</td></tr>
-     <tr><td data-l="Track">Performance</td><td data-l="Learn">Entities (ECS), the Job System, Burst, memory layout</td><td data-l="Proof">10,000 moving units at 60 fps, with before and after numbers</td></tr>
-     <tr><td data-l="Track">XR</td><td data-l="Learn">XR Interaction Toolkit, AR Foundation, comfort rules</td><td data-l="Proof">A short VR scene or a phone AR experience</td></tr>
-     <tr><td data-l="Track">Non-game</td><td data-l="Learn">Simulation, training, product configurators, digital twins</td><td data-l="Proof">An interactive product or machine demo</td></tr>
-    </tbody>
-   </table>
-  </div>
- </div>
-</section>
-
-<section class="stage band" id="s7" data-name="portfolio and job search" data-short="Portfolio &amp; job">
- <div class="wrap">
-  <div class="sh">
-   <svg class="cube" aria-hidden="true"><use href="#cube"/></svg>
-   <p class="meta">Stage 7 of 7, ongoing<span class="here">You are here</span><span class="fin">Done</span></p>
-   <h2>Show finished work and get hired</h2>
-   <p>Hiring leads skim. They want to play something in one click, see clean code, and understand exactly which parts you built.</p>
-  </div>
-  <div>
-   <h3>Skills <span class="count"></span></h3>
-   <ul class="checks">
-    <li><label><input type="checkbox" id="c7-1"><span>Two or three polished projects playable in a browser or as a download</span></label></li>
-    <li><label><input type="checkbox" id="c7-2"><span>A 60–90 second gameplay video for each, best moment first</span></label></li>
-    <li><label><input type="checkbox" id="c7-3"><span>Public GitHub repos with a README on your systems and decisions</span></label></li>
-    <li><label><input type="checkbox" id="c7-4"><span>A one-page portfolio site that states your role on every project</span></label></li>
-    <li><label><input type="checkbox" id="c7-5"><span>A one-page resume led by shipped games and the systems you wrote</span></label></li>
-    <li><label><input type="checkbox" id="c7-6"><span>Practise a take-home test: a small mechanic in 4–8 hours, clean and commented</span></label></li>
-    <li><label><input type="checkbox" id="c7-7"><span>Rehearse the interview questions below out loud</span></label></li>
-    <li><label><input type="checkbox" id="c7-8"><span>Apply widely: game studios, mobile studios, and Unity teams in XR, simulation and training</span></label></li>
-   </ul>
-  </div>
-  <aside class="panel">
-   <h3>Build this</h3>
-   <p>A portfolio page with your best project first, playable or watchable within ten seconds.</p>
-   <h3>You're ready when</h3>
-   <p>Someone in the industry can find, play and judge your best work in two minutes.</p>
-   <h3>Job titles to search</h3>
-   <ul>
-    <li>Junior Unity Developer</li>
-    <li>Junior Gameplay Programmer</li>
-    <li>Unity Developer (XR, simulation)</li>
-    <li>Junior Tools Programmer</li>
-   </ul>
-   <p class="tip">Unity's own certifications are optional. A playable portfolio counts for more.</p>
-  </aside>
- </div>
-</section>
-
-<section class="band" id="interview" style="border-top:1px solid var(--rule)">
- <div class="wrap">
-  <h2>Questions juniors get asked, with short answers</h2>
-  <p class="lead">Say these out loud until the answers come out in your own words.</p>
-  <div class="qa">
-   <div><h3>What's the difference between a struct and a class?</h3><p>A struct is a value type: assigning it copies the data. A class is a reference type: assigning it copies a reference to the same object. That's why <code>transform.position.x = 5</code> won't compile: <code>position</code> hands back a copy of a <code>Vector3</code>.</p></div>
-   <div><h3>Awake or Start?</h3><p><code>Awake</code> runs when the object loads, even if the script is disabled; use it to set up the object's own references. <code>Start</code> runs just before its first <code>Update</code>, only when enabled; use it for anything that needs other objects ready.</p></div>
-   <div><h3>Update, FixedUpdate or LateUpdate?</h3><p><code>Update</code> runs once per frame for input and general logic. <code>FixedUpdate</code> runs on the physics step, zero or several times per frame, for Rigidbody changes. <code>LateUpdate</code> runs after every <code>Update</code>, which suits a camera following a target.</p></div>
-   <div><h3>What creates garbage every frame?</h3><p>String concatenation, LINQ, boxing a struct into <code>object</code> or an interface, new arrays and lists, lambdas that capture variables, and APIs that return arrays such as <code>RaycastAll</code>. Reuse lists and use the NonAlloc versions.</p></div>
-   <div><h3>Why pool objects?</h3><p><code>Instantiate</code> and <code>Destroy</code> allocate memory and cost time, which shows up as stutter with bullets or particles. A pool deactivates objects and reuses them; Unity ships <code>ObjectPool&lt;T&gt;</code>.</p></div>
-   <div><h3>When would you use a ScriptableObject?</h3><p>For shared data that lives as an asset: item stats, configs, event channels. Not as a save file: in the Editor, Play mode changes stick to the asset, but in a build they reset on every launch.</p></div>
-   <div><h3>Coroutine or async/await?</h3><p>Coroutines stop when their GameObject is deactivated or destroyed. Async methods and <code>Awaitable</code> keep running until cancelled, so pass <code>destroyCancellationToken</code>; in return they can return values and use try/catch.</p></div>
-   <div><h3>How would you cut draw calls?</h3><p>Share materials, rely on the SRP Batcher and GPU instancing, mark still scenery static for batching, pack sprites into atlases, and use LODs and occlusion culling for distant or hidden objects.</p></div>
-  </div>
- </div>
-</section>
 </main>
 
 <footer class="band end" id="start">
  <div class="wrap">
   <h2>Start stage 1 tonight</h2>
-  <div class="split" style="margin-top:20px">
+  <div class="split">
    <ol>
     <li>Install the <a href="https://dotnet.microsoft.com/download">.NET SDK</a> and one editor: Visual Studio Community, Rider or VS Code with the C# Dev Kit.</li>
     <li>Run the three commands beside this list to create and start a console app.</li>
-    <li>Turn it into guess-the-number: <code>Random</code>, a loop, <code>int.TryParse</code> and a too high or too low hint. When it runs, tick the first box in stage 1.</li>
+    <li>Turn it into guess-the-number: <code>Random</code>, a loop, <code>int.TryParse</code> and a too high or too low hint. When it runs, tick the first box on the <a href="stages/csharp.html">stage 1 page</a>.</li>
    </ol>
    <div class="codebox">
-    <div class="codebar"><span>Terminal</span><button class="copy" type="button" data-for="cmds">Copy</button></div>
-<pre><code id="cmds">dotnet new console -n GuessTheNumber
+    <div class="codebar"><span>Terminal</span><button class="copy" type="button">Copy</button></div>
+<pre><code>dotnet new console -n GuessTheNumber
 cd GuessTheNumber
 dotnet run</code></pre>
    </div>
   </div>
   <div class="foot">
    <p>Time estimates assume about 10 hours a week. Links go to free official docs and long-running community resources.</p>
-   <a href="#top">Back to top</a>
+   <a href="https://github.com/VAGaming/unity-csharp-roadmap">Source on GitHub</a>
   </div>
  </div>
 </footer>
 
-<script>
-{
-  const KEY = 'unity-roadmap-v1';
-  const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  let saved = {};
-  try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} };
-
-  const stages = [...document.querySelectorAll('.stage')];
-  const boxes = [...document.querySelectorAll('.checks input')];
-  const svg = document.getElementById('scn');
-  const $ = id => document.getElementById(id);
-  let st = [], cur = 0, last = -1;
-
-  const COL = {done: ['#7fb2ff', '#3f7fe0', '#2c5fb0'], now: ['#eceef1', '#b7bbc2', '#8b8f97'], todo: ['#5b5e66', '#43464d', '#36383e']};
-
-  const draw = () => {
-    const W = svg.clientWidth, H = svg.clientHeight, n = st.length;
-    if (!W || !H || !n) return;
-    const mL = W * .05, s = W * .9 / n, a = Math.min(s * .4, 72), b = a / 2, cy = H - 22 - b;
-    const narrow = s < 88, hMax = cy - b - (narrow ? 62 : 76), hMin = Math.max(14, hMax * .12);
-    const hz = Math.round(H * .3), d = Math.max(16, a * .9);
-    const hOf = i => hMin + (hMax - hMin) * i / (n - 1), xOf = i => mL + s * (i + .5);
-    let grid = '', shade = '', blocks = '', labels = '';
-    for (let c = -W / 2; c < H - hz; c += d) grid += `M0 ${hz + c}L${W} ${hz + c + W / 2}`;
-    for (let c = 0; c < H - hz + W / 2; c += d) grid += `M0 ${hz + c}L${W} ${hz + c - W / 2}`;
-    stages.forEach((el, i) => {
-      const k = el.dataset.state, [t, l, r] = COL[k], cx = xOf(i), h = hOf(i), L = h * .45;
-      shade += `<path d="M${cx - a} ${cy}L${cx} ${cy + b}L${cx - L} ${cy + b + L * .15}L${cx - a - L} ${cy + L * .15}Z"/>`;
-      blocks += `<a href="#s${i + 1}" aria-label="Stage ${i + 1}: ${esc(el.dataset.name)}">` +
-        `<path fill="${l}" d="M${cx - a} ${cy - h}L${cx} ${cy + b - h}V${cy + b}L${cx - a} ${cy}Z"/>` +
-        `<path fill="${r}" d="M${cx} ${cy + b - h}L${cx + a} ${cy - h}V${cy}L${cx} ${cy + b}Z"/>` +
-        `<path fill="${t}" stroke="rgba(255,255,255,.35)" d="M${cx} ${cy - b - h}L${cx + a} ${cy - h}L${cx} ${cy + b - h}L${cx - a} ${cy - h}Z"/></a>`;
-      labels += `<text class="${k}" x="${cx}" y="${i === cur ? cy - h - 46 : cy - b - h - 12}">${narrow ? i + 1 : esc(el.dataset.short)}</text>`;
-    });
-    const gx = xOf(cur), gy = cy - hOf(cur);
-    const mk = (id, c) => `<marker id="${id}" viewBox="0 0 10 10" refX="3" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="${c}"/></marker>`;
-    svg.innerHTML =
-      `<defs><linearGradient id="sky" x2="0" y2="1"><stop offset="0" stop-color="#3b3f47"/><stop offset="1" stop-color="#2b2d32"/></linearGradient>` +
-      `<linearGradient id="fog" x2="0" y2="1"><stop offset="0" stop-color="#2b2d32"/><stop offset="1" stop-color="#2b2d32" stop-opacity="0"/></linearGradient>` +
-      `<clipPath id="floor"><rect y="${hz}" width="${W}" height="${H - hz}"/></clipPath>` +
-      mk('mx', '#ef5a5f') + mk('my', '#5cc66a') + mk('mz', '#4d93ff') + `</defs>` +
-      `<rect width="${W}" height="${hz}" fill="url(#sky)"/><rect y="${hz}" width="${W}" height="${H - hz}" fill="#24262a"/>` +
-      `<path clip-path="url(#floor)" d="${grid}" stroke="#3b3e45" fill="none"/>` +
-      `<rect y="${hz}" width="${W}" height="${(H - hz) * .45}" fill="url(#fog)"/>` +
-      `<g fill="rgba(0,0,0,.32)">${shade}</g>${blocks}` +
-      `<g class="giz${last >= 0 && cur !== last ? ' pop' : ''}" stroke-width="3" stroke-linecap="round" aria-hidden="true">` +
-      `<path d="M${gx} ${gy}l24 12" stroke="#ef5a5f" marker-end="url(#mx)"/>` +
-      `<path d="M${gx} ${gy}l24 -12" stroke="#4d93ff" marker-end="url(#mz)"/>` +
-      `<path d="M${gx} ${gy}v-30" stroke="#5cc66a" marker-end="url(#my)"/>` +
-      `<rect x="${gx - 4}" y="${gy - 4}" width="8" height="8" fill="#fff" stroke="none"/></g>` +
-      `<g aria-hidden="true">${labels}</g>`;
-    last = cur;
-  };
-
-  const update = () => {
-    st = stages.map(el => {
-      const bs = [...el.querySelectorAll('.checks input')];
-      return {d: bs.filter(x => x.checked).length, n: bs.length};
-    });
-    const i = st.findIndex(x => x.d < x.n), all = i < 0;
-    cur = all ? st.length - 1 : i;
-    stages.forEach((el, k) => {
-      el.dataset.state = st[k].d === st[k].n ? 'done' : k === cur ? 'now' : 'todo';
-      el.querySelector('.count').textContent = `${st[k].d} of ${st[k].n} ticked`;
-    });
-    const d = st.reduce((t, x) => t + x.d, 0), n = st.reduce((t, x) => t + x.n, 0), p = Math.round(d / n * 100);
-    $('pct').textContent = p;
-    $('bar').style.width = p + '%';
-    $('ptext').textContent = `${d} of ${n} skills ticked`;
-    $('now').textContent = all ? 'the job hunt: every stage is done' : `Stage ${cur + 1}, ${stages[cur].dataset.name}`;
-    $('now').href = all ? '#s7' : `#s${cur + 1}`;
-    draw();
-  };
-
-  boxes.forEach(bx => {
-    bx.checked = !!saved[bx.id];
-    bx.addEventListener('change', () => {
-      if (bx.checked) saved[bx.id] = 1; else delete saved[bx.id];
-      save();
-      update();
-    });
-  });
-
-  const reset = $('reset');
-  let armed = false, timer;
-  reset.addEventListener('click', () => {
-    if (!armed) {
-      armed = true;
-      reset.textContent = 'Click again to clear';
-      timer = setTimeout(() => { armed = false; reset.textContent = 'Reset progress'; }, 3000);
-      return;
-    }
-    clearTimeout(timer);
-    armed = false;
-    reset.textContent = 'Reset progress';
-    saved = {};
-    save();
-    boxes.forEach(bx => { bx.checked = false; });
-    update();
-  });
-
-  // Light C# highlighting: comments, strings, keywords, then capitalised type names.
-  const hl = t => esc(t).replace(/(\/\/.*$)|(&quot;[^\n]*?&quot;)|\b(using|public|private|class|void|float|new|var|return|typeof)\b|\b([A-Z][A-Za-z0-9]*)\b/gm,
-    (m, c, q, k, ty) => c ? `<span class="c">${c}</span>` : q ? `<span class="s">${q}</span>` : k ? `<span class="k">${k}</span>` : `<span class="t">${ty}</span>`);
-  document.querySelectorAll('code[data-hl]').forEach(el => { el.innerHTML = hl(el.textContent); });
-
-  document.querySelectorAll('.copy').forEach(btn => btn.addEventListener('click', async () => {
-    const el = $(btn.dataset.for);
-    try {
-      await navigator.clipboard.writeText(el.textContent);
-      btn.textContent = 'Copied';
-    } catch (e) {
-      const r = document.createRange();
-      r.selectNodeContents(el);
-      getSelection().removeAllRanges();
-      getSelection().addRange(r);
-      btn.textContent = 'Press Ctrl+C';
-    }
-    setTimeout(() => { btn.textContent = 'Copy'; }, 1800);
-  }));
-
-  update();
-  const sceneObserver = new ResizeObserver(draw);
-  sceneObserver.observe(svg);
-}
-</script>
+<script src="js/main.js"></script>
 </body>
 </html>

@@ -1,12 +1,12 @@
 # Unity C# Developer Roadmap
 
-A one-page guide to becoming a Unity C# game developer, from your first line of C# to a job offer.
+A guide to becoming a Unity C# game developer, from your first line of C# to a job offer.
 
 **Live site:** https://vagaming.github.io/unity-csharp-roadmap/
 
-## What's on the page
+## What's on the site
 
-Seven stages, each with a checklist of skills, a project to build, a sign that you're ready to move on, and free resources:
+Seven stages, each on its own page with a checklist of skills, a week-by-week plan, key ideas with code, a project brief, mistakes to avoid and free resources:
 
 1. **C# fundamentals:** the language on its own, through console programs
 2. **The Unity Editor:** scenes, GameObjects, prefabs, packages and builds
@@ -16,6 +16,13 @@ Seven stages, each with a checklist of skills, a project to build, a sign that y
 6. **A specialty:** eight tracks, from gameplay and graphics to multiplayer and XR, each with a proof project
 7. **Portfolio and job search:** what to show employers, plus common interview questions with short answers
 
-At the top, a Unity Scene-view style picture shows the stages as a staircase of cubes. Cubes turn blue as you tick off skills, and the move gizmo marks your current stage.
+A Unity Scene-view style picture shows the stages as a staircase of cubes. Cubes turn blue as you tick off skills, and each cube links to its stage page.
+
+## Files
+
+- `index.html`: the home page with overall progress and the list of stages
+- `stages/`: one page per stage
+- `css/style.css`: styles shared by every page
+- `js/main.js`: progress tracking, the Scene picture, code highlighting and Copy buttons
 
 The content targets Unity 6. Time estimates assume about 10 hours a week.

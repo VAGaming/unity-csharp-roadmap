@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage 5: Architecture and Tools</title>
+<meta name="description" content="Stage 5 of the Unity C# roadmap: Git, ScriptableObjects, events, state machines, pooling, profiling and tests.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-root="../" data-stage="5">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cube" viewBox="0 0 40 40"><path d="M20 3 37 11.5 20 20 3 11.5Z" fill="var(--ct)" stroke="rgba(0,0,0,.18)" stroke-width=".8"/><path d="M3 11.5 20 20V37.5L3 29Z" fill="var(--cl)"/><path d="M37 11.5 20 20V37.5L37 29Z" fill="var(--cr)"/></symbol></svg>
+
+<nav class="top band" aria-label="Stages">
+  <a class="brand" href="../index.html"><svg class="cube sm" aria-hidden="true"><use href="#cube"/></svg>Unity C# roadmap</a>
+  <div class="links">
+    <a href="csharp.html">C#</a><a href="editor.html">Editor</a><a href="scripting.html">Scripting</a><a href="small-games.html">Small games</a><a href="architecture.html" aria-current="page">Architecture</a><a href="specialize.html">Specialize</a><a href="portfolio.html">Portfolio</a>
+  </div>
+</nav>
+
+<header class="band">
+ <div class="wrap">
+  <p class="crumb"><a href="../index.html">Roadmap</a> / Stage 5 of 7</p>
+  <div class="shgrid">
+   <div>
+    <h1>Write code that survives a bigger project</h1>
+    <p class="lead">Small games tolerate messy code; bigger ones don't. This stage separates hobby code from what a studio expects to see in a code review.</p>
+   </div>
+   <dl class="facts">
+    <dt>Time</dt><dd>About 2–3 months</dd>
+    <dt>Before this</dt><dd><a href="small-games.html">Stage 4: small finished games</a></dd>
+    <dt>Progress</dt><dd><span class="count"></span><span class="here">You are here</span><span class="fin">Done</span></dd>
+   </dl>
+  </div>
+ </div>
+</header>
+<div class="scene short">
+  <svg id="scn" role="img" aria-label="The seven stages as a staircase of cubes. The move gizmo marks this stage; blue cubes are finished. Each cube links to its stage page."></svg>
+  <div class="tabs" aria-hidden="true"><span>Scene</span><span>Game</span></div>
+</div>
+
+<main>
+<section class="band" id="skills">
+ <div class="wrap split">
+  <div>
+   <h2>Skills to tick off <span class="count"></span></h2>
+   <ul class="checks">
+    <li><label><input type="checkbox" id="c5-1"><span>Git with the Unity <code>.gitignore</code> and Git LFS for art and audio, or Unity Version Control</span></label></li>
+    <li><label><input type="checkbox" id="c5-2"><span>ScriptableObjects for data: items, enemy stats, level settings</span></label></li>
+    <li><label><input type="checkbox" id="c5-3"><span>C# events and UnityEvents so systems don't reference each other directly</span></label></li>
+    <li><label><input type="checkbox" id="c5-4"><span>State machines for player states and enemy AI</span></label></li>
+    <li><label><input type="checkbox" id="c5-5"><span>Object pooling with <code>UnityEngine.Pool.ObjectPool&lt;T&gt;</code></span></label></li>
+    <li><label><input type="checkbox" id="c5-6"><span>When a singleton is fine (audio, saving) and when it hides dependencies</span></label></li>
+    <li><label><input type="checkbox" id="c5-7"><span>Assembly definitions to cut compile times and enforce boundaries</span></label></li>
+    <li><label><input type="checkbox" id="c5-8"><span>The Profiler: find spikes and garbage allocated in <code>Update</code></span></label></li>
+    <li><label><input type="checkbox" id="c5-9"><span>Edit-mode and play-mode tests with the Unity Test Framework</span></label></li>
+    <li><label><input type="checkbox" id="c5-10"><span>Addressables for loading content on demand</span></label></li>
+   </ul>
+  </div>
+  <aside class="panel">
+   <h3>Build this</h3>
+   <p>A refactor of your best stage 4 game. The full brief is <a href="#project">below</a>.</p>
+   <h3>You're ready when</h3>
+   <p>Adding a new enemy type means creating an asset, not editing five scripts.</p>
+   <h3>Frame budgets to remember</h3>
+   <ul>
+    <li>60 fps leaves 16.7 ms per frame.</li>
+    <li>30 fps leaves 33.3 ms per frame.</li>
+    <li>90 fps, common in VR, leaves 11.1 ms.</li>
+   </ul>
+  </aside>
+ </div>
+</section>
+
+<section class="band sec" id="plan">
+ <div class="wrap">
+  <h2>A ten-week plan</h2>
+  <ol class="plan">
+   <li><span class="when">Weeks 1–2</span><div><h3>Version control</h3><p>Put every project in Git with the Unity <code>.gitignore</code>, track large binary files with Git LFS, commit small and often, and use branches for experiments.</p><p class="ex">Practice: break something on a branch, then throw the branch away.</p></div></li>
+   <li><span class="when">Weeks 3–4</span><div><h3>Data and events</h3><p>Move tuning values into ScriptableObjects. Replace direct references between systems with C# events or ScriptableObject event channels.</p><p class="ex">Practice: the UI updates the score without referencing the player at all.</p></div></li>
+   <li><span class="when">Weeks 5–6</span><div><h3>State machines and pooling</h3><p>Rewrite player and enemy logic as explicit states. Pool anything spawned often, such as bullets, hit effects and pickups.</p><p class="ex">Practice: an enemy that patrols, chases and attacks, with each state in its own class.</p></div></li>
+   <li><span class="when">Week 7</span><div><h3>Profiling</h3><p>Profile a development build, not just the Editor. Find the biggest spike, fix it, and measure again.</p><p class="ex">Practice: get the GC Alloc column to zero in your main gameplay loop.</p></div></li>
+   <li><span class="when">Week 8</span><div><h3>Tests and assembly definitions</h3><p>Split code into assemblies, move game rules into plain C# classes, and cover them with edit-mode tests.</p><p class="ex">Practice: ten tests for your health, score or inventory rules.</p></div></li>
+   <li><span class="when">Weeks 9–10</span><div><h3>Addressables and the refactor</h3><p>Load levels or heavy assets with Addressables, then finish the project brief below.</p><p class="ex">Practice: write a short README explaining your architecture.</p></div></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band sec" id="ideas">
+ <div class="wrap">
+  <h2>Key patterns, with code</h2>
+  <div class="ideas">
+   <div class="idea">
+    <div><h3>ScriptableObjects hold data as assets</h3><p>Designers can create a new enemy type from the Create menu and tune it in the Inspector, without touching code. Every enemy that shares the asset reads the same values.</p><p>Treat them as read-only at runtime. In a build, changes reset every launch.</p></div>
+    <div class="codebox"><div class="codebar"><span>EnemyStats.cs</span><button class="copy" type="button">Copy</button></div>
+<pre><code data-hl>using UnityEngine;
+
+[CreateAssetMenu(menuName = "Game/Enemy Stats")]
+public class EnemyStats : ScriptableObject
+{
+    public float maxHealth = 50f;
+    public float moveSpeed = 3f;
+    public int scoreValue = 10;
+}</code></pre></div>
+   </div>
+   <div class="idea">
+    <div><h3>Event channels decouple systems</h3><p>A ScriptableObject event lives in the project, so any object can raise it or listen to it through an Inspector reference. The player raises "Player died"; the UI, audio and spawner listen, and none of them know about each other.</p><p>Subscribe in <code>OnEnable</code> and unsubscribe in <code>OnDisable</code>.</p></div>
+    <div class="codebox"><div class="codebar"><span>GameEvent.cs</span><button class="copy" type="button">Copy</button></div>
+<pre><code data-hl>using System;
+using UnityEngine;
+
+[CreateAssetMenu(menuName = "Game/Event")]
+public class GameEvent : ScriptableObject
+{
+    public event Action Raised;
+
+    public void Raise() => Raised?.Invoke();
+}</code></pre></div>
+   </div>
+   <div class="idea">
+    <div><h3>A state machine in a dozen lines</h3><p>Each state is a class with its own <code>Enter</code>, <code>Tick</code> and <code>Exit</code>. The machine only knows the current state, so adding a new behaviour means adding a class, not another <code>if</code> in a giant <code>Update</code>.</p></div>
+    <div class="codebox"><div class="codebar"><span>StateMachine.cs</span><button class="copy" type="button">Copy</button></div>
+<pre><code data-hl>public interface IState
+{
+    void Enter();
+    void Tick();
+    void Exit();
+}
+
+public class StateMachine
+{
+    IState current;
+
+    public void ChangeState(IState next)
+    {
+        current?.Exit();
+        current = next;
+        current.Enter();
+    }
+
+    public void Tick() => current?.Tick();
+}</code></pre></div>
+   </div>
+   <div class="idea">
+    <div><h3>Pooling with Unity's ObjectPool</h3><p>Instead of creating and destroying bullets, the pool switches them off and hands them out again. <code>ObjectPool&lt;T&gt;</code> ships with Unity, so there's no need to write your own.</p><p>Each bullet calls <code>Release</code> on its pool when it hits something or times out.</p></div>
+    <div class="codebox"><div class="codebar"><span>BulletPool.cs</span><button class="copy" type="button">Copy</button></div>
+<pre><code data-hl>using UnityEngine;
+using UnityEngine.Pool;
+
+public class BulletPool : MonoBehaviour
+{
+    [SerializeField] Bullet prefab;
+    ObjectPool&lt;Bullet&gt; pool;
+
+    void Awake()
+    {
+        pool = new ObjectPool&lt;Bullet&gt;(
+            createFunc: () => Instantiate(prefab),
+            actionOnGet: b => b.gameObject.SetActive(true),
+            actionOnRelease: b => b.gameObject.SetActive(false),
+            actionOnDestroy: b => Destroy(b.gameObject),
+            defaultCapacity: 32);
+    }
+
+    public Bullet Get() => pool.Get();
+    public void Release(Bullet bullet) => pool.Release(bullet);
+}</code></pre></div>
+   </div>
+   <div class="idea">
+    <div><h3>Keep rules in plain C# so you can test them</h3><p>Logic inside a MonoBehaviour needs a scene to run. The same logic in a plain class can be tested in milliseconds with an edit-mode test, and the MonoBehaviour becomes a thin wrapper around it.</p></div>
+    <div class="codebox"><div class="codebar"><span>HealthTests.cs</span><button class="copy" type="button">Copy</button></div>
+<pre><code data-hl>using NUnit.Framework;
+
+public class HealthTests
+{
+    [Test]
+    public void Damage_NeverGoesBelowZero()
+    {
+        var health = new Health(100);
+
+        health.Damage(150);
+
+        Assert.AreEqual(0, health.Current);
+    }
+}</code></pre></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band sec" id="git">
+ <div class="wrap">
+  <h2>Git for Unity projects</h2>
+  <div class="split">
+   <ul class="notes">
+    <li>Never commit <code>Library</code>, <code>Temp</code>, <code>Obj</code>, <code>Logs</code>, <code>UserSettings</code> or your build folders. Unity rebuilds them, and GitHub's Unity <code>.gitignore</code> already excludes them.</li>
+    <li>Always commit the <code>.meta</code> file next to every asset. It holds the asset's ID, and losing it breaks every reference to that asset.</li>
+    <li>Keep the defaults in Project Settings &gt; Editor: Visible Meta Files and Force Text serialization, so scenes and prefabs can be compared and merged.</li>
+    <li>Track large binary files such as <code>.psd</code>, <code>.fbx</code>, <code>.wav</code> and <code>.png</code> with Git LFS.</li>
+    <li>Avoid two people editing the same scene. Split work into prefabs, or use Unity's Smart Merge tool for scene conflicts.</li>
+   </ul>
+   <div class="codebox"><div class="codebar"><span>Terminal</span><button class="copy" type="button">Copy</button></div>
+<pre><code>git init
+git lfs install
+git lfs track "*.psd" "*.fbx" "*.wav" "*.png"
+git add .gitattributes .gitignore Assets Packages ProjectSettings
+git commit -m "Initial Unity project"</code></pre></div>
+  </div>
+ </div>
+</section>
+
+<section class="band sec" id="project">
+ <div class="wrap">
+  <h2>Project brief: refactor your best game</h2>
+  <div class="split">
+   <div>
+    <h3>Must have</h3>
+    <ul class="notes">
+     <li>The whole project in Git with a clean history and LFS for binary assets.</li>
+     <li>All tuning values in ScriptableObjects; no magic numbers in gameplay scripts.</li>
+     <li>Enemies driven by a state machine with at least three states.</li>
+     <li>Projectiles and effects pooled, with zero GC allocations per frame during play.</li>
+     <li>Code split into at least two assembly definitions, with tests for one system.</li>
+     <li>A Profiler capture from a development build showing steady frame times on your target device.</li>
+    </ul>
+    <h3 style="margin-top:20px">Stretch goals</h3>
+    <ul class="notes">
+     <li>Load each level with Addressables.</li>
+     <li>A custom Inspector or editor window that speeds up one task for you.</li>
+    </ul>
+   </div>
+   <aside class="panel">
+    <h3>Check yourself before stage 6</h3>
+    <ol>
+     <li>How do you find out what allocates memory every frame?</li>
+     <li>Why should a ScriptableObject not be used as a save file?</li>
+     <li>What goes wrong if a <code>.meta</code> file isn't committed?</li>
+     <li>When is a singleton a reasonable choice?</li>
+    </ol>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section class="band sec" id="mistakes">
+ <div class="wrap">
+  <h2>Mistakes to avoid</h2>
+  <div class="grid2">
+   <div><h3>One giant GameManager</h3><p>A script that knows about everything becomes impossible to change safely. Split it by responsibility: score, spawning, saving, UI.</p></div>
+   <div><h3>Singletons everywhere</h3><p>They make it easy to reach anything from anywhere, which hides who depends on what. Prefer Inspector references and events.</p></div>
+   <div><h3>Committing the Library folder</h3><p>It's gigabytes of cache that Unity rebuilds, and it causes endless conflicts. Add the Unity <code>.gitignore</code> before the first commit.</p></div>
+   <div><h3>Optimizing without profiling</h3><p>Guesses about what's slow are usually wrong. Measure, change one thing, then measure again.</p></div>
+   <div><h3>Profiling only in the Editor</h3><p>The Editor adds its own overhead. Profile a development build on the device you're targeting.</p></div>
+   <div><h3>Patterns for their own sake</h3><p>Each pattern should solve a problem you actually have. A ten-line script doesn't need three interfaces.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band sec" id="resources">
+ <div class="wrap">
+  <h2>Learn from</h2>
+  <ul class="res">
+   <li><a href="https://gameprogrammingpatterns.com/">Game Programming Patterns</a><span>Robert Nystrom's free book on the patterns games actually use.</span></li>
+   <li><a href="https://refactoring.guru/design-patterns">Refactoring.Guru design patterns</a><span>Illustrated explanations of the classic patterns, with C# examples.</span></li>
+   <li><a href="https://docs.unity3d.com/Manual/Profiler.html">The Profiler</a><span>Unity's manual for the Profiler window and its modules.</span></li>
+   <li><a href="https://github.com/github/gitignore/blob/main/Unity.gitignore">GitHub's Unity .gitignore</a><span>The standard file for keeping Unity's caches out of Git.</span></li>
+   <li><a href="https://git-lfs.com/">Git LFS</a><span>Stores large binary files outside the main Git history.</span></li>
+   <li><a href="https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/coding-conventions">C# coding conventions</a><span>Naming and layout rules most studios follow or adapt.</span></li>
+  </ul>
+ </div>
+</section>
+
+<nav class="band sec" aria-label="Stage pages">
+ <div class="wrap pager">
+  <a href="small-games.html"><small>Previous: stage 4</small><strong>Small finished games</strong></a>
+  <a class="next" href="specialize.html"><small>Next: stage 6</small><strong>Pick a specialty</strong></a>
+ </div>
+</nav>
+</main>
+
+<footer class="band">
+ <div class="wrap foot" style="padding-top:20px">
+  <p>Time estimates assume about 10 hours a week. Ticks are saved in this browser only.</p>
+  <a href="https://github.com/VAGaming/unity-csharp-roadmap">Source on GitHub</a>
+ </div>
+</footer>
+<script src="../js/main.js"></script>
+</body>
+</html>

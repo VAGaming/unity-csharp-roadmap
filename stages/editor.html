@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage 2: The Unity Editor</title>
+<meta name="description" content="Stage 2 of the Unity C# roadmap: get fluent in the Unity Editor before writing gameplay code.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-root="../" data-stage="2">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cube" viewBox="0 0 40 40"><path d="M20 3 37 11.5 20 20 3 11.5Z" fill="var(--ct)" stroke="rgba(0,0,0,.18)" stroke-width=".8"/><path d="M3 11.5 20 20V37.5L3 29Z" fill="var(--cl)"/><path d="M37 11.5 20 20V37.5L37 29Z" fill="var(--cr)"/></symbol></svg>
+
+<nav class="top band" aria-label="Stages">
+  <a class="brand" href="../index.html"><svg class="cube sm" aria-hidden="true"><use href="#cube"/></svg>Unity C# roadmap</a>
+  <div class="links">
+    <a href="csharp.html">C#</a><a href="editor.html" aria-current="page">Editor</a><a href="scripting.html">Scripting</a><a href="small-games.html">Small games</a><a href="architecture.html">Architecture</a><a href="specialize.html">Specialize</a><a href="portfolio.html">Portfolio</a>
+  </div>
+</nav>
+
+<header class="band">
+ <div class="wrap">
+  <p class="crumb"><a href="../index.html">Roadmap</a> / Stage 2 of 7</p>
+  <div class="shgrid">
+   <div>
+    <h1>Get fluent in the Unity Editor</h1>
+    <p class="lead">Unity is mostly components you configure in the Inspector, with code filling the gaps. Knowing where everything lives means you write less code and find bugs faster.</p>
+   </div>
+   <dl class="facts">
+    <dt>Time</dt><dd>About 2–3 weeks</dd>
+    <dt>Before this</dt><dd><a href="csharp.html">Stage 1: C# fundamentals</a></dd>
+    <dt>Progress</dt><dd><span class="count"></span><span class="here">You are here</span><span class="fin">Done</span></dd>
+   </dl>
+  </div>
+ </div>
+</header>
+<div class="scene short">
+  <svg id="scn" role="img" aria-label="The seven stages as a staircase of cubes. The move gizmo marks this stage; blue cubes are finished. Each cube links to its stage page."></svg>
+  <div class="tabs" aria-hidden="true"><span>Scene</span><span>Game</span></div>
+</div>
+
+<main>
+<section class="band" id="skills">
+ <div class="wrap split">
+  <div>
+   <h2>Skills to tick off <span class="count"></span></h2>
+   <ul class="checks">
+    <li><label><input type="checkbox" id="c2-1"><span>Install Unity Hub and the newest Unity 6 LTS, with Web Build Support and your desktop platform</span></label></li>
+    <li><label><input type="checkbox" id="c2-2"><span>Pick your IDE under Preferences &gt; External Tools so scripts open in it with debugging</span></label></li>
+    <li><label><input type="checkbox" id="c2-3"><span>The core windows: Scene, Game, Hierarchy, Project, Inspector, Console</span></label></li>
+    <li><label><input type="checkbox" id="c2-4"><span>GameObjects, components and the Transform: parent and child, local vs world space</span></label></li>
+    <li><label><input type="checkbox" id="c2-5"><span>Prefabs, prefab variants and nested prefabs</span></label></li>
+    <li><label><input type="checkbox" id="c2-6"><span>Cameras, lights and materials in URP, the default pipeline for new projects</span></label></li>
+    <li><label><input type="checkbox" id="c2-7"><span>Play mode: edits made while playing are lost when you stop, so set a Playmode tint under Preferences &gt; Colors</span></label></li>
+    <li><label><input type="checkbox" id="c2-8"><span>Package Manager: Input System, Cinemachine, and TextMeshPro (now part of uGUI)</span></label></li>
+    <li><label><input type="checkbox" id="c2-9"><span>Build and run for desktop and for Web (called WebGL before Unity 6)</span></label></li>
+   </ul>
+  </div>
+  <aside class="panel">
+   <h3>Build this</h3>
+   <p>A small walkable diorama with your own prefabs, lighting and a third-person character. The full brief is <a href="#project">below</a>.</p>
+   <h3>You're ready when</h3>
+   <p>You can set up a scene from an empty project without a video playing beside you.</p>
+   <p class="tip">Unity Personal is free for individuals and small companies. Downloading the Hub asks you to sign in with a free Unity account.</p>
+  </aside>
+ </div>
+</section>
+
+<section class="band sec" id="plan">
+ <div class="wrap">
+  <h2>A three-week plan</h2>
+  <p class="lead">Little code this stage. The goal is to move around the Editor without thinking about it.</p>
+  <ol class="plan">
+   <li><span class="when">Days 1–3</span><div><h3>Install and take the tour</h3><p>Install the Hub and the newest Unity 6 LTS with Web Build Support. Create a Universal 3D project and connect your IDE. Work through the Editor Essentials mission of the Unity Essentials pathway.</p><p class="ex">Practice: rebuild the default window layout from memory after resetting it.</p></div></li>
+   <li><span class="when">Days 4–7</span><div><h3>GameObjects and the Transform</h3><p>Create, parent and move objects. Learn the tool shortcuts below, how to fly around the Scene view, and why a child's position is measured from its parent.</p><p class="ex">Practice: build a table and chairs from cubes, grouped under one parent you can move as a whole.</p></div></li>
+   <li><span class="when">Week 2</span><div><h3>Prefabs, materials, lights and packages</h3><p>Turn objects into prefabs, make a variant, and nest prefabs inside each other. Set up URP materials, a directional light and a point light. Install ProBuilder and Cinemachine from the Package Manager.</p><p class="ex">Practice: a street lamp prefab with an "on" variant that adds a light.</p></div></li>
+   <li><span class="when">Week 3</span><div><h3>The diorama, then builds</h3><p>Build the project brief below, add Unity's free Starter Assets character, and make both a desktop build and a Web build from File &gt; Build Profiles.</p><p class="ex">Practice: send the Web build to a friend and watch them walk around.</p></div></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band sec" id="ideas">
+ <div class="wrap">
+  <h2>Key ideas</h2>
+  <div class="ideas">
+   <div class="idea">
+    <div><h3>Everything is a GameObject with components</h3><p>A GameObject is an empty container with a Transform. What it does comes from the components you add: a Mesh Renderer to be seen, a Collider to be hit, a Rigidbody to fall, and your own scripts for everything else.</p><p>When something misbehaves, check its components in the Inspector before you check your code.</p></div>
+    <div class="codebox"><div class="codebar"><span>A typical player, in the Inspector</span><button class="copy" type="button">Copy</button></div>
+<pre><code>Player (GameObject)
+├─ Transform            position, rotation, scale
+├─ Capsule Collider     the shape physics uses
+├─ Rigidbody            gravity and forces
+├─ Player Mover         your script
+└─ Visual (child)
+   └─ Mesh Renderer     what you see</code></pre></div>
+   </div>
+   <div class="idea">
+    <div><h3>Local and world space</h3><p>A child's position, rotation and scale are relative to its parent. Code can read both versions, and mixing them up is a common source of objects appearing in the wrong place.</p><p>Keep the root object's scale at 1 and scale a child "Visual" object instead, so physics and child objects aren't stretched.</p></div>
+    <div class="codebox"><div class="codebar"><span>TransformExample.cs</span><button class="copy" type="button">Copy</button></div>
+<pre><code data-hl>// Where the object is in the scene
+Vector3 world = transform.position;
+
+// Where it is relative to its parent
+Vector3 local = transform.localPosition;
+
+// Turn a point near this object into world space
+Vector3 muzzle = transform.TransformPoint(new Vector3(0f, 1f, 2f));</code></pre></div>
+   </div>
+   <div class="idea">
+    <div><h3>Prefabs are templates you edit once</h3><p>Change the prefab asset and every copy in every scene updates. Changes made to a single copy are overrides: they show in bold in the Inspector, and you can apply them to the prefab or revert them.</p><p>A prefab variant inherits from a base prefab and changes only what's different, such as a red enemy that is faster than the blue one.</p></div>
+    <div class="codebox"><div class="codebar"><span>A tidy project folder</span><button class="copy" type="button">Copy</button></div>
+<pre><code>Assets/
+└─ _Project/
+   ├─ Art/
+   ├─ Audio/
+   ├─ Materials/
+   ├─ Prefabs/
+   ├─ Scenes/
+   └─ Scripts/</code></pre></div>
+   </div>
+  </div>
+  <h3 style="margin-top:32px">Shortcuts worth learning first</h3>
+  <div class="tablewrap">
+   <table class="stack">
+    <thead><tr><th>Keys</th><th>What it does</th></tr></thead>
+    <tbody>
+     <tr><td data-l="Keys"><kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> <kbd>T</kbd> <kbd>Y</kbd></td><td data-l="Does">Hand, Move, Rotate, Scale, Rect and combined Transform tools</td></tr>
+     <tr><td data-l="Keys"><kbd>F</kbd></td><td data-l="Does">Frame the selected object in the Scene view</td></tr>
+     <tr><td data-l="Keys">Right mouse + <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></td><td data-l="Does">Fly through the Scene view; hold <kbd>Shift</kbd> to go faster</td></tr>
+     <tr><td data-l="Keys"><kbd>Ctrl</kbd>+<kbd>D</kbd></td><td data-l="Does">Duplicate the selection</td></tr>
+     <tr><td data-l="Keys"><kbd>Ctrl</kbd>+<kbd>P</kbd></td><td data-l="Does">Enter or leave Play mode</td></tr>
+     <tr><td data-l="Keys">Hold <kbd>V</kbd> while moving</td><td data-l="Does">Snap a vertex to another object's vertex</td></tr>
+     <tr><td data-l="Keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd></td><td data-l="Does">Move the selected camera or object to match the Scene view</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <p class="tip" style="margin-top:12px">On a Mac, use <kbd>Cmd</kbd> in place of <kbd>Ctrl</kbd>.</p>
+ </div>
+</section>
+
+<section class="band sec" id="project">
+ <div class="wrap">
+  <h2>Project brief: a walkable diorama</h2>
+  <div class="split">
+   <div>
+    <h3>Must have</h3>
+    <ul class="notes">
+     <li>Ground built with ProBuilder or Terrain.</li>
+     <li>At least three prefabs you made, such as a tree, a rock and a lamp, placed ten or more times.</li>
+     <li>One prefab variant, such as a lamp that is switched on.</li>
+     <li>A directional light, at least one point or spot light, and a skybox.</li>
+     <li>The Starter Assets third-person character, followed by a Cinemachine camera.</li>
+     <li>A desktop build and a Web build that both run outside the Editor.</li>
+    </ul>
+    <h3 style="margin-top:20px">Stretch goals</h3>
+    <ul class="notes">
+     <li>A post-processing volume with bloom and color grading.</li>
+     <li>Baked lighting with light probes so the character is lit by the scene.</li>
+    </ul>
+   </div>
+   <aside class="panel">
+    <h3>Check yourself before stage 3</h3>
+    <ol>
+     <li>Can you set up a new scene with lighting and a controllable character in under 30 minutes?</li>
+     <li>What's the difference between editing a prefab asset and overriding one copy of it?</li>
+     <li>Why does a child object move when you move its parent?</li>
+     <li>Where do you switch build platforms in Unity 6?</li>
+    </ol>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section class="band sec" id="mistakes">
+ <div class="wrap">
+  <h2>Mistakes to avoid</h2>
+  <div class="grid2">
+   <div><h3>Moving files outside Unity</h3><p>Renaming or moving assets in Explorer or Finder leaves their <code>.meta</code> files behind and breaks references. Always do it in the Project window.</p></div>
+   <div><h3>Building in Play mode</h3><p>Everything you change while playing is thrown away when you stop. A strong Playmode tint makes it obvious when you're in it.</p></div>
+   <div><h3>Forgetting to save the scene</h3><p>Unity doesn't autosave scenes. Press <kbd>Ctrl</kbd>+<kbd>S</kbd> often, and commit to version control once you reach stage 5.</p></div>
+   <div><h3>Stretching parents</h3><p>A non-uniform scale on a parent skews rotated children and confuses physics. Keep roots at scale 1 and scale a child visual instead.</p></div>
+   <div><h3>Everything at the root</h3><p>Hundreds of loose objects make a scene impossible to navigate. Group them under empty parent objects such as Environment, Lighting and Gameplay.</p></div>
+   <div><h3>Importing huge packs early</h3><p>Big Asset Store packs slow imports and clutter the project. Bring in only what the current project needs.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band sec" id="resources">
+ <div class="wrap">
+  <h2>Learn from</h2>
+  <ul class="res">
+   <li><a href="https://learn.unity.com/pathway/unity-essentials">Unity Essentials pathway</a><span>Unity Learn's free guided course on the Editor, 3D, 2D, audio and publishing.</span></li>
+   <li><a href="https://docs.unity3d.com/Manual/index.html">Unity Manual</a><span>The official reference for every window, component and setting.</span></li>
+   <li><a href="https://docs.unity.com/en-us/hub">Unity Hub install guide</a><span>How to install the Hub and manage Editor versions.</span></li>
+   <li><a href="https://kenney.nl/assets">Kenney assets</a><span>Free, public-domain models, sprites and sounds for practice scenes.</span></li>
+  </ul>
+ </div>
+</section>
+
+<nav class="band sec" aria-label="Stage pages">
+ <div class="wrap pager">
+  <a href="csharp.html"><small>Previous: stage 1</small><strong>C# fundamentals</strong></a>
+  <a class="next" href="scripting.html"><small>Next: stage 3</small><strong>Unity scripting</strong></a>
+ </div>
+</nav>
+</main>
+
+<footer class="band">
+ <div class="wrap foot" style="padding-top:20px">
+  <p>Time estimates assume about 10 hours a week. Ticks are saved in this browser only.</p>
+  <a href="https://github.com/VAGaming/unity-csharp-roadmap">Source on GitHub</a>
+ </div>
+</footer>
+<script src="../js/main.js"></script>
+</body>
+</html>

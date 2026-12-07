@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage 6: Pick a Specialty</title>
+<meta name="description" content="Stage 6 of the Unity C# roadmap: choose one of eight Unity specialties and build a project that proves it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-root="../" data-stage="6">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cube" viewBox="0 0 40 40"><path d="M20 3 37 11.5 20 20 3 11.5Z" fill="var(--ct)" stroke="rgba(0,0,0,.18)" stroke-width=".8"/><path d="M3 11.5 20 20V37.5L3 29Z" fill="var(--cl)"/><path d="M37 11.5 20 20V37.5L37 29Z" fill="var(--cr)"/></symbol></svg>
+
+<nav class="top band" aria-label="Stages">
+  <a class="brand" href="../index.html"><svg class="cube sm" aria-hidden="true"><use href="#cube"/></svg>Unity C# roadmap</a>
+  <div class="links">
+    <a href="csharp.html">C#</a><a href="editor.html">Editor</a><a href="scripting.html">Scripting</a><a href="small-games.html">Small games</a><a href="architecture.html">Architecture</a><a href="specialize.html" aria-current="page">Specialize</a><a href="portfolio.html">Portfolio</a>
+  </div>
+</nav>
+
+<header class="band">
+ <div class="wrap">
+  <p class="crumb"><a href="../index.html">Roadmap</a> / Stage 6 of 7</p>
+  <div class="shgrid">
+   <div>
+    <h1>Pick one specialty and go deep</h1>
+    <p class="lead">Junior job ads ask for a solid general base plus one thing you're clearly good at. Choose the track that matches the games or companies you want to work for.</p>
+   </div>
+   <dl class="facts">
+    <dt>Time</dt><dd>About 2–4 months</dd>
+    <dt>Before this</dt><dd><a href="architecture.html">Stage 5: architecture and tools</a></dd>
+    <dt>Progress</dt><dd><span class="count"></span><span class="here">You are here</span><span class="fin">Done</span></dd>
+   </dl>
+  </div>
+ </div>
+</header>
+<div class="scene short">
+  <svg id="scn" role="img" aria-label="The seven stages as a staircase of cubes. The move gizmo marks this stage; blue cubes are finished. Each cube links to its stage page."></svg>
+  <div class="tabs" aria-hidden="true"><span>Scene</span><span>Game</span></div>
+</div>
+
+<main>
+<section class="band" id="skills">
+ <div class="wrap split">
+  <div>
+   <h2>Skills to tick off <span class="count"></span></h2>
+   <ul class="checks">
+    <li><label><input type="checkbox" id="c6-1"><span>Pick one track from the list below and write down why it fits the jobs you want</span></label></li>
+    <li><label><input type="checkbox" id="c6-2"><span>Read the manual for that track's main packages end to end</span></label></li>
+    <li><label><input type="checkbox" id="c6-3"><span>Build one polished project that shows only that skill</span></label></li>
+    <li><label><input type="checkbox" id="c6-4"><span>Write a short breakdown, a post or a video, of how and why you built it</span></label></li>
+   </ul>
+   <h3 style="margin-top:28px">How to choose</h3>
+   <ul class="notes" style="margin-top:8px">
+    <li>Read 20 junior job ads for the region or remote market you want, and count which skills come up most.</li>
+    <li>Pick the problems you enjoy debugging, not just building. You'll spend more time on the first.</li>
+    <li>Look at the games or apps you'd most like to work on and check which track their teams hire for.</li>
+   </ul>
+  </div>
+  <aside class="panel">
+   <h3>Build this</h3>
+   <p>The proof project in your track's card below.</p>
+   <h3>You're ready when</h3>
+   <p>You can talk for ten minutes about the trade-offs in that project without notes.</p>
+   <h3>A good breakdown covers</h3>
+   <ol>
+    <li>The problem, in one sentence.</li>
+    <li>The constraints: time, platform, performance target.</li>
+    <li>Your approach, with a GIF or short clip.</li>
+    <li>What didn't work and why.</li>
+    <li>What you'd do differently next time.</li>
+   </ol>
+  </aside>
+ </div>
+</section>
+
+<section class="band sec" id="tracks">
+ <div class="wrap">
+  <h2>The eight tracks</h2>
+  <p class="lead">Every track builds on stages 1–5. The proof project is what you'll put first in your portfolio.</p>
+  <div class="grid2">
+   <div>
+    <h3>Gameplay</h3>
+    <p><b>Suits you if</b> you love making things feel good to play.</p>
+    <p><b>Learn:</b> character controllers, Cinemachine cameras, combat with hitboxes and invincibility frames, NavMesh AI with the AI Navigation package, animation state machines.</p>
+    <p><b>Proof project:</b> a tight character, camera and controls demo with one boss fight.</p>
+    <p class="tip">Job titles: Gameplay Programmer, Junior Unity Developer.</p>
+   </div>
+   <div>
+    <h3>Tools</h3>
+    <p><b>Suits you if</b> you like helping designers and artists work faster.</p>
+    <p><b>Learn:</b> Editor scripting, custom inspectors, <code>EditorWindow</code>, UI Toolkit, asset postprocessors, ScriptableObject workflows.</p>
+    <p><b>Proof project:</b> a level-building tool that someone else can use without asking you how.</p>
+    <p class="tip">Job titles: Tools Programmer, Technical Designer.</p>
+   </div>
+   <div>
+    <h3>Graphics</h3>
+    <p><b>Suits you if</b> you enjoy maths, light and how things look.</p>
+    <p><b>Learn:</b> URP and renderer features, Shader Graph, HLSL, VFX Graph, lighting and post-processing, the Frame Debugger.</p>
+    <p><b>Proof project:</b> a shader pack, such as water, dissolve and toon shading, with a short breakdown for each effect.</p>
+    <p class="tip">Job titles: Graphics Programmer, Technical Artist.</p>
+   </div>
+   <div>
+    <h3>Mobile</h3>
+    <p><b>Suits you if</b> you want your work in millions of pockets.</p>
+    <p><b>Learn:</b> touch input, safe areas, IL2CPP builds, profiling on real phones, texture compression, battery and heat, ads and in-app purchases.</p>
+    <p><b>Proof project:</b> a game live on a store, or a build with on-device Profiler captures showing your optimizations.</p>
+    <p class="tip">Job titles: Mobile Unity Developer, Unity Developer.</p>
+   </div>
+   <div>
+    <h3>Multiplayer</h3>
+    <p><b>Suits you if</b> hard problems about timing and shared state excite you.</p>
+    <p><b>Learn:</b> Netcode for GameObjects, Unity's Relay and Lobby services, server and client authority, client-side prediction, lag compensation.</p>
+    <p><b>Proof project:</b> an online co-op prototype for two to four players.</p>
+    <p class="tip">Job titles: Network Programmer, Multiplayer Programmer.</p>
+   </div>
+   <div>
+    <h3>Performance</h3>
+    <p><b>Suits you if</b> you like measuring things and making them fast.</p>
+    <p><b>Learn:</b> Entities (ECS), the Job System, Burst, data-oriented design, memory layout, deep Profiler work.</p>
+    <p><b>Proof project:</b> 10,000 moving units at 60 fps, with before and after numbers.</p>
+    <p class="tip">Job titles: Engine Programmer, Performance Engineer, Unity DOTS Developer.</p>
+   </div>
+   <div>
+    <h3>XR</h3>
+    <p><b>Suits you if</b> you want to build for headsets and phone AR.</p>
+    <p><b>Learn:</b> XR Interaction Toolkit, AR Foundation, OpenXR, comfort rules for frame rate and movement, hand tracking.</p>
+    <p><b>Proof project:</b> a short VR scene or a phone AR experience that runs at a steady frame rate.</p>
+    <p class="tip">Job titles: XR Developer, AR/VR Unity Developer.</p>
+   </div>
+   <div>
+    <h3>Non-game</h3>
+    <p><b>Suits you if</b> you'd enjoy real-world problems in industry, architecture, cars or training.</p>
+    <p><b>Learn:</b> importing CAD and other data, simulation, product configurators, digital twins, UI Toolkit dashboards.</p>
+    <p><b>Proof project:</b> an interactive product or machine demo with a clean UI.</p>
+    <p class="tip">Job titles: Unity Developer (simulation, automotive, architecture, training).</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band sec" id="plan">
+ <div class="wrap">
+  <h2>A three-month plan</h2>
+  <p class="lead">Allow a fourth month if your track is new to you, such as multiplayer or graphics.</p>
+  <ol class="plan">
+   <li><span class="when">Month 1</span><div><h3>Learn the track's foundations</h3><p>Read the manual for its main packages, follow one long tutorial series, and build three throwaway experiments.</p><p class="ex">Done when: you can explain the track's core terms to a friend.</p></div></li>
+   <li><span class="when">Month 2</span><div><h3>Build the proof project</h3><p>Scope it to one clear result and commit to Git as you go. Record short clips of progress for the breakdown.</p><p class="ex">Done when: it works end to end, even if it's rough.</p></div></li>
+   <li><span class="when">Month 3</span><div><h3>Polish and write it up</h3><p>Fix the rough edges, measure performance, record a 60–90 second video and publish the breakdown.</p><p class="ex">Done when: the project, video and breakdown are public.</p></div></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band sec" id="mistakes">
+ <div class="wrap">
+  <h2>Mistakes to avoid</h2>
+  <div class="grid2">
+   <div><h3>Choosing by hype</h3><p>Pick the track that matches the jobs you can actually apply for, not the one trending this month.</p></div>
+   <div><h3>Spreading over three tracks</h3><p>Three half-finished experiments show less than one finished project. Go deep on one.</p></div>
+   <div><h3>A proof project that proves nothing</h3><p>A tools programmer's demo should show a tool, not a game that happens to use one. Make the skill the star.</p></div>
+   <div><h3>No write-up</h3><p>Hiring leads won't read your code first. A clear breakdown with clips is what gets them to open it.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band sec" id="resources">
+ <div class="wrap">
+  <h2>Learn from</h2>
+  <ul class="res">
+   <li><a href="https://catlikecoding.com/unity/tutorials/">Catlike Coding</a><span>In-depth series on rendering, procedural meshes and performance.</span></li>
+   <li><a href="https://docs.unity3d.com/Manual/ExtendingTheEditor.html">Extending the Editor</a><span>The Unity Manual's starting point for tools programming.</span></li>
+   <li><a href="https://docs.unity3d.com/Manual/shader-graph.html">Shader Graph</a><span>Unity's node-based shader editor, for the graphics track.</span></li>
+   <li><a href="https://docs-multiplayer.unity3d.com/">Unity multiplayer docs</a><span>Netcode for GameObjects and Unity's multiplayer services.</span></li>
+   <li><a href="https://docs.unity3d.com/Manual/com.unity.entities.html">Entities package</a><span>The entry point for Unity's data-oriented tech stack.</span></li>
+   <li><a href="https://learn.unity.com/pathway/vr-development">VR Development pathway</a><span>Unity Learn's free course on building for headsets.</span></li>
+  </ul>
+ </div>
+</section>
+
+<nav class="band sec" aria-label="Stage pages">
+ <div class="wrap pager">
+  <a href="architecture.html"><small>Previous: stage 5</small><strong>Architecture and tools</strong></a>
+  <a class="next" href="portfolio.html"><small>Next: stage 7</small><strong>Portfolio and job search</strong></a>
+ </div>
+</nav>
+</main>
+
+<footer class="band">
+ <div class="wrap foot" style="padding-top:20px">
+  <p>Time estimates assume about 10 hours a week. Ticks are saved in this browser only.</p>
+  <a href="https://github.com/VAGaming/unity-csharp-roadmap">Source on GitHub</a>
+ </div>
+</footer>
+<script src="../js/main.js"></script>
+</body>
+</html>

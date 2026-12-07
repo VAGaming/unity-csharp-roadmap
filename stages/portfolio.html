@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage 7: Portfolio and Job Search</title>
+<meta name="description" content="Stage 7 of the Unity C# roadmap: build a portfolio, prepare for interviews and get hired as a Unity developer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-root="../" data-stage="7">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cube" viewBox="0 0 40 40"><path d="M20 3 37 11.5 20 20 3 11.5Z" fill="var(--ct)" stroke="rgba(0,0,0,.18)" stroke-width=".8"/><path d="M3 11.5 20 20V37.5L3 29Z" fill="var(--cl)"/><path d="M37 11.5 20 20V37.5L37 29Z" fill="var(--cr)"/></symbol></svg>
+
+<nav class="top band" aria-label="Stages">
+  <a class="brand" href="../index.html"><svg class="cube sm" aria-hidden="true"><use href="#cube"/></svg>Unity C# roadmap</a>
+  <div class="links">
+    <a href="csharp.html">C#</a><a href="editor.html">Editor</a><a href="scripting.html">Scripting</a><a href="small-games.html">Small games</a><a href="architecture.html">Architecture</a><a href="specialize.html">Specialize</a><a href="portfolio.html" aria-current="page">Portfolio</a>
+  </div>
+</nav>
+
+<header class="band">
+ <div class="wrap">
+  <p class="crumb"><a href="../index.html">Roadmap</a> / Stage 7 of 7</p>
+  <div class="shgrid">
+   <div>
+    <h1>Show finished work and get hired</h1>
+    <p class="lead">Hiring leads skim. They want to play something in one click, see clean code, and understand exactly which parts you built.</p>
+   </div>
+   <dl class="facts">
+    <dt>Time</dt><dd>About a month to prepare, then ongoing</dd>
+    <dt>Before this</dt><dd><a href="specialize.html">Stage 6: a specialty</a></dd>
+    <dt>Progress</dt><dd><span class="count"></span><span class="here">You are here</span><span class="fin">Done</span></dd>
+   </dl>
+  </div>
+ </div>
+</header>
+<div class="scene short">
+  <svg id="scn" role="img" aria-label="The seven stages as a staircase of cubes. The move gizmo marks this stage; blue cubes are finished. Each cube links to its stage page."></svg>
+  <div class="tabs" aria-hidden="true"><span>Scene</span><span>Game</span></div>
+</div>
+
+<main>
+<section class="band" id="skills">
+ <div class="wrap split">
+  <div>
+   <h2>Skills to tick off <span class="count"></span></h2>
+   <ul class="checks">
+    <li><label><input type="checkbox" id="c7-1"><span>Two or three polished projects playable in a browser or as a download</span></label></li>
+    <li><label><input type="checkbox" id="c7-2"><span>A 60–90 second gameplay video for each, best moment first</span></label></li>
+    <li><label><input type="checkbox" id="c7-3"><span>Public GitHub repos with a README on your systems and decisions</span></label></li>
+    <li><label><input type="checkbox" id="c7-4"><span>A one-page portfolio site that states your role on every project</span></label></li>
+    <li><label><input type="checkbox" id="c7-5"><span>A one-page resume led by shipped games and the systems you wrote</span></label></li>
+    <li><label><input type="checkbox" id="c7-6"><span>Practise a take-home test: a small mechanic in 4–8 hours, clean and commented</span></label></li>
+    <li><label><input type="checkbox" id="c7-7"><span>Rehearse the interview questions below out loud</span></label></li>
+    <li><label><input type="checkbox" id="c7-8"><span>Apply widely: game studios, mobile studios, and Unity teams in XR, simulation and training</span></label></li>
+   </ul>
+  </div>
+  <aside class="panel">
+   <h3>Build this</h3>
+   <p>A portfolio page with your best project first, playable or watchable within ten seconds.</p>
+   <h3>You're ready when</h3>
+   <p>Someone in the industry can find, play and judge your best work in two minutes.</p>
+   <h3>Job titles to search</h3>
+   <ul>
+    <li>Junior Unity Developer</li>
+    <li>Junior Gameplay Programmer</li>
+    <li>Unity Developer (XR, simulation)</li>
+    <li>Junior Tools Programmer</li>
+   </ul>
+   <p class="tip">Unity's own certifications are optional. A playable portfolio counts for more.</p>
+  </aside>
+ </div>
+</section>
+
+<section class="band sec" id="plan">
+ <div class="wrap">
+  <h2>A one-month plan, then a weekly rhythm</h2>
+  <ol class="plan">
+   <li><span class="when">Weeks 1–2</span><div><h3>Polish and record</h3><p>Choose your best two or three projects. Fix their worst bugs, add a title screen if one is missing, and record a short video of each.</p><p class="ex">Done when: every project has a playable build and a video.</p></div></li>
+   <li><span class="when">Week 3</span><div><h3>Clean up GitHub</h3><p>Delete dead code, add the Unity <code>.gitignore</code> if it's missing, and write a README for each repo using the template below.</p><p class="ex">Done when: a stranger can find your best script in under a minute.</p></div></li>
+   <li><span class="when">Week 4</span><div><h3>Portfolio site and resume</h3><p>One page with your projects, one page of resume, and links between them. GitHub Pages hosts the site for free; itch.io hosts the builds.</p><p class="ex">Done when: three friends have checked both on their phones.</p></div></li>
+   <li><span class="when">Every week</span><div><h3>Apply, practise, improve</h3><p>Send tailored applications, do one practice take-home or interview question set, and keep improving one project. Many juniors send dozens of applications before landing interviews, so treat rejections as normal.</p><p class="ex">Track every application in a spreadsheet with the date, role and follow-up.</p></div></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band sec" id="portfolio">
+ <div class="wrap">
+  <h2>What your portfolio needs</h2>
+  <div class="split">
+   <div>
+    <h3>The page, top to bottom</h3>
+    <ol class="notes" style="margin-top:8px">
+     <li>Your name and the role you want, such as "Unity gameplay programmer".</li>
+     <li>Your best project first, with a GIF or video that starts playing straight away.</li>
+     <li>For each project: what it is, the team size, your role, the systems you built, and links to play and to read the code.</li>
+     <li>A short "about" with your skills: C#, Unity 6, URP, Git, and your specialty.</li>
+     <li>How to contact you, plus links to GitHub and your resume.</li>
+    </ol>
+    <h3 style="margin-top:24px">Resume tips</h3>
+    <ul class="notes" style="margin-top:8px">
+     <li>One page. Portfolio and GitHub links at the top.</li>
+     <li>Projects above education if you have no industry experience yet.</li>
+     <li>Use numbers: "cut frame time from 22 ms to 12 ms on a mid-range phone".</li>
+     <li>List the tools you've used in real projects, not every one you've heard of.</li>
+     <li>Adjust the order and wording for each job ad.</li>
+    </ul>
+   </div>
+   <div class="codebox"><div class="codebar"><span>README.md template</span><button class="copy" type="button">Copy</button></div>
+<pre><code># Project name
+
+One-line pitch. Play it in your browser: link. Watch a 60-second video: link.
+
+## My role
+Solo project, 6 weeks. I built everything except the art,
+which comes from Kenney's free asset packs.
+
+## Systems worth reading
+- Assets/Scripts/Enemies/EnemyStateMachine.cs
+  Enemy AI as a state machine: patrol, chase, attack.
+- Assets/Scripts/Combat/ProjectilePool.cs
+  Pooled projectiles with zero allocations per shot.
+
+## What I'd do differently
+Split the save system from the UI earlier;
+it made the settings menu harder to change.</code></pre></div>
+  </div>
+ </div>
+</section>
+
+<section class="band sec" id="take-home">
+ <div class="wrap">
+  <h2>Take-home tests</h2>
+  <p class="lead">Many studios send a small task instead of, or before, a technical interview. They're judging how you work as much as what you build.</p>
+  <div class="grid2">
+   <div><h3>Read the brief twice</h3><p>Note every requirement, then ask about anything unclear. Asking good questions counts in your favour.</p></div>
+   <div><h3>Respect the time limit</h3><p>A clean, finished small solution beats a sprawling unfinished one. Cut scope, not quality.</p></div>
+   <div><h3>Commit as you go</h3><p>A history of small, well-named commits shows how you think. One giant commit hides it.</p></div>
+   <div><h3>Explain your decisions</h3><p>Add a README covering your approach, the trade-offs you made, and what you'd do with more time.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band sec" id="interview">
+ <div class="wrap">
+  <h2>Twelve questions juniors get asked</h2>
+  <p class="lead">Say these out loud until the answers come out in your own words.</p>
+  <div class="grid2">
+   <div><h3>What's the difference between a struct and a class?</h3><p>A struct is a value type: assigning it copies the data. A class is a reference type: assigning it copies a reference to the same object. That's why <code>transform.position.x = 5</code> won't compile: <code>position</code> hands back a copy of a <code>Vector3</code>.</p></div>
+   <div><h3>Awake or Start?</h3><p><code>Awake</code> runs when the object loads, even if the script is disabled; use it to set up the object's own references. <code>Start</code> runs just before its first <code>Update</code>, only when enabled; use it for anything that needs other objects ready.</p></div>
+   <div><h3>Update, FixedUpdate or LateUpdate?</h3><p><code>Update</code> runs once per frame for input and general logic. <code>FixedUpdate</code> runs on the physics step, zero or several times per frame, for Rigidbody changes. <code>LateUpdate</code> runs after every <code>Update</code>, which suits a camera following a target.</p></div>
+   <div><h3>What creates garbage every frame?</h3><p>String concatenation, LINQ, boxing a struct into <code>object</code> or an interface, new arrays and lists, lambdas that capture variables, and APIs that return arrays such as <code>RaycastAll</code>. Reuse lists and use the NonAlloc versions.</p></div>
+   <div><h3>Why pool objects?</h3><p><code>Instantiate</code> and <code>Destroy</code> allocate memory and cost time, which shows up as stutter with bullets or particles. A pool deactivates objects and reuses them; Unity ships <code>ObjectPool&lt;T&gt;</code>.</p></div>
+   <div><h3>When would you use a ScriptableObject?</h3><p>For shared data that lives as an asset: item stats, configs, event channels. Not as a save file: in the Editor, Play mode changes stick to the asset, but in a build they reset on every launch.</p></div>
+   <div><h3>Coroutine or async/await?</h3><p>Coroutines stop when their GameObject is deactivated or destroyed. Async methods and <code>Awaitable</code> keep running until cancelled, so pass <code>destroyCancellationToken</code>; in return they can return values and use try/catch.</p></div>
+   <div><h3>How would you cut draw calls?</h3><p>Share materials, rely on the SRP Batcher and GPU instancing, mark still scenery static for batching, pack sprites into atlases, and use LODs and occlusion culling for distant or hidden objects.</p></div>
+   <div><h3>Interface or abstract class?</h3><p>An interface is a contract that any class can implement, and a class can implement many. An abstract class shares code and state, but a class can only inherit one. Unity's Inspector can't show interface fields unless you use <code>[SerializeReference]</code>.</p></div>
+   <div><h3>What happens when you call Destroy?</h3><p>The object is removed at the end of the current frame, not immediately. Afterwards Unity makes it compare equal to <code>null</code> with <code>==</code>, but the <code>?.</code> and <code>??</code> operators skip that check, so use an explicit null comparison on Unity objects.</p></div>
+   <div><h3>How do you find a performance problem?</h3><p>Profile a development build on the target device, find the worst frames in the CPU timeline, check the GC Alloc column, fix the biggest cause, and measure again to confirm.</p></div>
+   <div><h3>What are delegates and events for?</h3><p>A delegate is a variable that holds a method. An event is a delegate that outside code can only subscribe to or unsubscribe from, which lets a class announce changes without knowing who listens.</p></div>
+  </div>
+  <h3 style="margin-top:32px">Questions to ask them</h3>
+  <ul class="notes" style="margin-top:8px">
+   <li>What does a junior's first month look like here?</li>
+   <li>How is code reviewed, and who mentors new programmers?</li>
+   <li>Which Unity version and render pipeline do your projects use?</li>
+   <li>How do you plan around deadlines, and how often is overtime needed?</li>
+  </ul>
+ </div>
+</section>
+
+<section class="band sec" id="mistakes">
+ <div class="wrap">
+  <h2>Mistakes to avoid</h2>
+  <div class="grid2">
+   <div><h3>Only tutorial projects</h3><p>Reviewers recognise the standard tutorial games instantly. Show projects you designed, or tutorials you extended well beyond the original.</p></div>
+   <div><h3>Broken links and builds</h3><p>Check every link and build from a private window before each round of applications.</p></div>
+   <div><h3>Download-only projects</h3><p>Few reviewers will install an unknown executable. Offer a browser build or a video for every project.</p></div>
+   <div><h3>Listing fifteen technologies</h3><p>A long list looks shallow. Name the few you've used in finished work, with the project that proves each.</p></div>
+   <div><h3>One resume for every job</h3><p>Reorder projects and wording to match each ad. It takes ten minutes and shows you read the ad.</p></div>
+   <div><h3>Giving up after a few rejections</h3><p>Junior hiring is slow and uneven. Keep applying while you keep improving one project.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band sec" id="resources">
+ <div class="wrap">
+  <h2>Where to look</h2>
+  <ul class="res">
+   <li><a href="https://www.workwithindies.com/">Work With Indies</a><span>A job board for roles at independent game studios.</span></li>
+   <li><a href="https://itch.io/">itch.io</a><span>Free hosting for browser builds of your portfolio games.</span></li>
+   <li><a href="https://itch.io/jams">itch.io game jams</a><span>Jams are a good way to meet people who hire and get recommended.</span></li>
+   <li><a href="https://globalgamejam.org/">Global Game Jam</a><span>Local jam sites are often run by studios and schools that hire.</span></li>
+  </ul>
+  <p class="tip" style="margin-top:16px">Also check the careers pages of studios you admire directly, and your local game developer communities; many junior roles are filled before they reach big job boards.</p>
+ </div>
+</section>
+
+<nav class="band sec" aria-label="Stage pages">
+ <div class="wrap pager">
+  <a href="specialize.html"><small>Previous: stage 6</small><strong>Pick a specialty</strong></a>
+  <a class="next" href="../index.html"><small>Back to</small><strong>All seven stages</strong></a>
+ </div>
+</nav>
+</main>
+
+<footer class="band">
+ <div class="wrap foot" style="padding-top:20px">
+  <p>Time estimates assume about 10 hours a week. Ticks are saved in this browser only.</p>
+  <a href="https://github.com/VAGaming/unity-csharp-roadmap">Source on GitHub</a>
+ </div>
+</footer>
+<script src="../js/main.js"></script>
+</body>
+</html>

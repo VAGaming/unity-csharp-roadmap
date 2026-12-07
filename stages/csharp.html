@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage 1: C# Fundamentals</title>
+<meta name="description" content="Stage 1 of the Unity C# roadmap: learn C# with console programs before opening Unity.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-root="../" data-stage="1">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cube" viewBox="0 0 40 40"><path d="M20 3 37 11.5 20 20 3 11.5Z" fill="var(--ct)" stroke="rgba(0,0,0,.18)" stroke-width=".8"/><path d="M3 11.5 20 20V37.5L3 29Z" fill="var(--cl)"/><path d="M37 11.5 20 20V37.5L37 29Z" fill="var(--cr)"/></symbol></svg>
+
+<nav class="top band" aria-label="Stages">
+  <a class="brand" href="../index.html"><svg class="cube sm" aria-hidden="true"><use href="#cube"/></svg>Unity C# roadmap</a>
+  <div class="links">
+    <a href="csharp.html" aria-current="page">C#</a><a href="editor.html">Editor</a><a href="scripting.html">Scripting</a><a href="small-games.html">Small games</a><a href="architecture.html">Architecture</a><a href="specialize.html">Specialize</a><a href="portfolio.html">Portfolio</a>
+  </div>
+</nav>
+
+<header class="band">
+ <div class="wrap">
+  <p class="crumb"><a href="../index.html">Roadmap</a> / Stage 1 of 7</p>
+  <div class="shgrid">
+   <div>
+    <h1>Learn C# on its own before you open Unity</h1>
+    <p class="lead">Most beginners stall because they learn the language and the engine at the same time. A few weeks of plain console programs make every Unity tutorial afterwards far easier, because you read the code instead of copying it.</p>
+   </div>
+   <dl class="facts">
+    <dt>Time</dt><dd>About 4–6 weeks</dd>
+    <dt>Before this</dt><dd>Nothing. Basic computer skills are enough.</dd>
+    <dt>Progress</dt><dd><span class="count"></span><span class="here">You are here</span><span class="fin">Done</span></dd>
+   </dl>
+  </div>
+ </div>
+</header>
+<div class="scene short">
+  <svg id="scn" role="img" aria-label="The seven stages as a staircase of cubes. The move gizmo marks this stage; blue cubes are finished. Each cube links to its stage page."></svg>
+  <div class="tabs" aria-hidden="true"><span>Scene</span><span>Game</span></div>
+</div>
+
+<main>
+<section class="band" id="skills">
+ <div class="wrap split">
+  <div>
+   <h2>Skills to tick off <span class="count"></span></h2>
+   <ul class="checks">
+    <li><label><input type="checkbox" id="c1-1"><span>Install the .NET SDK and an editor: Visual Studio Community, Rider (free for non-commercial use) or VS Code with the C# Dev Kit</span></label></li>
+    <li><label><input type="checkbox" id="c1-2"><span>Variables and types: <code>int</code>, <code>float</code>, <code>bool</code>, <code>string</code>, casting</span></label></li>
+    <li><label><input type="checkbox" id="c1-3"><span>Control flow: <code>if</code>, <code>switch</code>, <code>for</code>, <code>foreach</code>, <code>while</code></span></label></li>
+    <li><label><input type="checkbox" id="c1-4"><span>Methods: parameters, return values, overloads, <code>out</code> and <code>ref</code></span></label></li>
+    <li><label><input type="checkbox" id="c1-5"><span>Classes and objects: fields, properties, constructors, <code>public</code> vs <code>private</code>, <code>static</code></span></label></li>
+    <li><label><input type="checkbox" id="c1-6"><span>Inheritance, interfaces, abstract classes and polymorphism</span></label></li>
+    <li><label><input type="checkbox" id="c1-7"><span>Value types vs reference types: <code>struct</code> vs <code>class</code>, and <code>null</code></span></label></li>
+    <li><label><input type="checkbox" id="c1-8"><span>Collections and generics: arrays, <code>List&lt;T&gt;</code>, <code>Dictionary&lt;TKey,TValue&gt;</code>, simple LINQ</span></label></li>
+    <li><label><input type="checkbox" id="c1-9"><span>Delegates, <code>Action</code> and <code>Func</code>, events, and stepping through exceptions in the debugger</span></label></li>
+   </ul>
+  </div>
+  <aside class="panel">
+   <h3>Build this</h3>
+   <p>A console text adventure with rooms as classes and an inventory as a <code>List</code>. The full brief is <a href="#project">below</a>.</p>
+   <h3>You're ready when</h3>
+   <p>You can write a 200-line program with three or four classes without following a tutorial line by line.</p>
+   <p class="tip">Unity 6 compiles C# 9 by default, so newer syntax such as file-scoped namespaces won't work in Unity scripts. Learn it anyway; just check before using it there.</p>
+  </aside>
+ </div>
+</section>
+
+<section class="band sec" id="plan">
+ <div class="wrap">
+  <h2>A week-by-week plan</h2>
+  <p class="lead">Each week ends with a small program you write from scratch. If one runs long, take the extra week: this foundation pays off for the rest of the roadmap.</p>
+  <ol class="plan">
+   <li><span class="when">Week 1</span><div><h3>Set up and write your first programs</h3><p>Install the <a href="https://dotnet.microsoft.com/download">.NET SDK</a> and your editor, then create a project with <code>dotnet new console</code>. Learn <code>Console.WriteLine</code> and <code>Console.ReadLine</code>, variables, the basic types, string interpolation and <code>if</code>/<code>else</code>.</p><p class="ex">Practice: a tip calculator and a Celsius to Fahrenheit converter.</p></div></li>
+   <li><span class="when">Week 2</span><div><h3>Loops, methods and arrays</h3><p>Use <code>for</code>, <code>while</code> and <code>foreach</code>, split code into methods with parameters and return values, and store values in arrays. Learn <code>int.TryParse</code> so bad input doesn't crash your program.</p><p class="ex">Practice: guess-the-number with an attempts counter, then FizzBuzz.</p></div></li>
+   <li><span class="when">Week 3</span><div><h3>Classes and objects</h3><p>Fields, properties, constructors, access modifiers and <code>static</code>. Model things as objects that own their data and the code that changes it.</p><p class="ex">Practice: a <code>Player</code> and an <code>Enemy</code> class with health and attacks, fighting in a turn-based console battle.</p></div></li>
+   <li><span class="when">Week 4</span><div><h3>Inheritance and interfaces</h3><p>Base and derived classes, <code>virtual</code> and <code>override</code>, <code>abstract</code> classes, and interfaces. Learn when to share code through a base class and when to share a promise through an interface.</p><p class="ex">Practice: an <code>IDamageable</code> interface implemented by a player, an enemy and a breakable crate.</p></div></li>
+   <li><span class="when">Week 5</span><div><h3>Collections, generics and structs</h3><p><code>List&lt;T&gt;</code>, <code>Dictionary&lt;TKey,TValue&gt;</code>, simple LINQ (<code>Where</code>, <code>Select</code>, <code>OrderBy</code>), and the difference between structs and classes.</p><p class="ex">Practice: an inventory that stacks items by name and sorts them by value.</p></div></li>
+   <li><span class="when">Week 6</span><div><h3>Delegates, events, exceptions and files</h3><p><code>Action</code>, <code>Func</code>, events, <code>try</code>/<code>catch</code>, reading a stack trace, setting breakpoints, and saving text with <code>File.WriteAllText</code>.</p><p class="ex">Practice: finish the text adventure from the project brief.</p></div></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band sec" id="ideas">
+ <div class="wrap">
+  <h2>Key ideas, with code</h2>
+  <p class="lead">These four ideas come back constantly once you start writing Unity scripts.</p>
+  <div class="ideas">
+   <div class="idea">
+    <div><h3>Classes bundle data with the code that changes it</h3><p>A class describes a kind of thing, and each object made from it has its own data. A property with a private setter lets other code read a value without changing it by accident.</p><p>Every Unity script you write later is a class like this one.</p></div>
+    <div class="codebox"><div class="codebar"><span>Player.cs</span><button class="copy" type="button">Copy</button></div>
+<pre><code data-hl>public class Player
+{
+    public string Name { get; }
+    public int Health { get; private set; } = 100;
+
+    public Player(string name) => Name = name;
+
+    public void TakeDamage(int amount)
+    {
+        Health = Math.Max(0, Health - amount);
+    }
+}</code></pre></div>
+   </div>
+   <div class="idea">
+    <div><h3>Interfaces let different things answer the same call</h3><p>An interface is a promise: any class that implements <code>IDamageable</code> has a <code>TakeDamage</code> method. A sword can then hit a player, an enemy or a crate without knowing which one it hit.</p><p>Unity code uses this all the time, for example to damage whatever a raycast touches.</p></div>
+    <div class="codebox"><div class="codebar"><span>IDamageable.cs</span><button class="copy" type="button">Copy</button></div>
+<pre><code data-hl>public interface IDamageable
+{
+    void TakeDamage(int amount);
+}
+
+public class Crate : IDamageable
+{
+    public void TakeDamage(int amount) => Console.WriteLine("The crate breaks.");
+}
+
+// Works for players, enemies and crates alike
+foreach (IDamageable target in targets)
+{
+    target.TakeDamage(10);
+}</code></pre></div>
+   </div>
+   <div class="idea">
+    <div><h3>Structs copy, classes share</h3><p>Assigning a struct copies its data. Assigning a class copies a reference, so both variables point at the same object.</p><p>Unity's <code>Vector3</code> and <code>Quaternion</code> are structs, which explains several classic errors you'll meet in stage 3.</p></div>
+    <div class="codebox"><div class="codebar"><span>Program.cs</span><button class="copy" type="button">Copy</button></div>
+<pre><code data-hl>var p1 = new Point { X = 1 };
+var p2 = p1;   // copies the value
+p2.X = 5;      // p1.X is still 1
+
+var b1 = new Box { X = 1 };
+var b2 = b1;   // copies the reference
+b2.X = 5;      // b1.X is now 5 too
+
+Console.WriteLine($"{p1.X} {b1.X}");   // prints 1 5
+
+struct Point { public int X; }
+class Box { public int X; }</code></pre></div>
+   </div>
+   <div class="idea">
+    <div><h3>Events tell other code that something happened</h3><p>An event lets a class announce a change without knowing who is listening. The health bar subscribes, and the <code>Health</code> class never has to know the UI exists.</p><p>Stage 5 builds whole game architectures on this idea.</p></div>
+    <div class="codebox"><div class="codebar"><span>Health.cs</span><button class="copy" type="button">Copy</button></div>
+<pre><code data-hl>public class Health
+{
+    public event Action&lt;int&gt; Changed;
+    int current = 100;
+
+    public void Damage(int amount)
+    {
+        current -= amount;
+        Changed?.Invoke(current);
+    }
+}
+
+// Somewhere else, for example a health bar
+health.Changed += value => Console.WriteLine($"Health: {value}");</code></pre></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band sec" id="project">
+ <div class="wrap">
+  <h2>Project brief: a console text adventure</h2>
+  <div class="split">
+   <div>
+    <h3>Must have</h3>
+    <ul class="notes">
+     <li>At least five rooms. Each is a <code>Room</code> object with a description and exits stored in a <code>Dictionary&lt;string, Room&gt;</code>.</li>
+     <li>Commands: <code>go</code>, <code>look</code>, <code>take</code>, <code>inventory</code> and <code>quit</code>. Anything else prints the list of commands.</li>
+     <li>An inventory stored as a <code>List&lt;Item&gt;</code>, and one locked door that needs a key from another room.</li>
+     <li>A turn counter, with the best score saved to a file and loaded when the game starts.</li>
+     <li>No crash on any input, including empty lines.</li>
+    </ul>
+    <h3 style="margin-top:20px">Stretch goals</h3>
+    <ul class="notes">
+     <li>A random encounter using <code>Random</code>, with an enemy that implements <code>IDamageable</code>.</li>
+     <li>Save and load the whole game with <code>System.Text.Json</code>.</li>
+    </ul>
+   </div>
+   <aside class="panel">
+    <h3>Check yourself before stage 2</h3>
+    <ol>
+     <li>What's the difference between a field and a property?</li>
+     <li>What happens when you assign one struct variable to another? One class variable to another?</li>
+     <li>When would you use an interface instead of a base class?</li>
+     <li>Can you read a stack trace and find the line that threw the exception?</li>
+    </ol>
+    <p class="tip">If any answer is shaky, reread that week's topic and write one more small program about it.</p>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section class="band sec" id="mistakes">
+ <div class="wrap">
+  <h2>Mistakes to avoid</h2>
+  <div class="grid2">
+   <div><h3>Copying instead of typing</h3><p>Reading code feels like learning but mostly isn't. Type every example yourself and change one thing before moving on.</p></div>
+   <div><h3>Integer division</h3><p><code>5 / 2</code> is <code>2</code> because both sides are integers. Write <code>5 / 2f</code>, or cast one side, to get 2.5.</p></div>
+   <div><h3>Comparing floats with ==</h3><p><code>0.1f + 0.2f</code> isn't exactly <code>0.3f</code>. Compare with a small tolerance; in Unity, use <code>Mathf.Approximately</code>.</p></div>
+   <div><h3>Off-by-one loops</h3><p>Arrays start at 0, so the last index is <code>Length - 1</code>. Use <code>foreach</code> when you don't need the index.</p></div>
+   <div><h3>Ignoring null</h3><p><code>NullReferenceException</code> will be the error you see most in Unity too. Read the stack trace to find the line, then ask which variable was never assigned.</p></div>
+   <div><h3>Making everything public</h3><p>It silences errors now and causes bugs later. Start with <code>private</code> and open up only what other classes need.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band sec" id="resources">
+ <div class="wrap">
+  <h2>Learn from</h2>
+  <ul class="res">
+   <li><a href="https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/">A tour of C#</a><span>Microsoft Learn's guided overview of the whole language.</span></li>
+   <li><a href="https://learn.microsoft.com/en-us/dotnet/csharp/">C# documentation</a><span>The reference for every keyword, type and feature.</span></li>
+   <li><a href="https://exercism.org/tracks/csharp">Exercism's C# track</a><span>Free exercises with optional feedback from volunteer mentors.</span></li>
+   <li><a href="https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/coding-conventions">C# coding conventions</a><span>How professional C# is named and laid out.</span></li>
+  </ul>
+ </div>
+</section>
+
+<nav class="band sec" aria-label="Stage pages">
+ <div class="wrap pager">
+  <a href="../index.html"><small>Back to</small><strong>All seven stages</strong></a>
+  <a class="next" href="editor.html"><small>Next: stage 2</small><strong>The Unity Editor</strong></a>
+ </div>
+</nav>
+</main>
+
+<footer class="band">
+ <div class="wrap foot" style="padding-top:20px">
+  <p>Time estimates assume about 10 hours a week. Ticks are saved in this browser only.</p>
+  <a href="https://github.com/VAGaming/unity-csharp-roadmap">Source on GitHub</a>
+ </div>
+</footer>
+<script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage 3: Unity Scripting</title>
+<meta name="description" content="Stage 3 of the Unity C# roadmap: script movement, physics, spawning and UI with MonoBehaviours.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-root="../" data-stage="3">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cube" viewBox="0 0 40 40"><path d="M20 3 37 11.5 20 20 3 11.5Z" fill="var(--ct)" stroke="rgba(0,0,0,.18)" stroke-width=".8"/><path d="M3 11.5 20 20V37.5L3 29Z" fill="var(--cl)"/><path d="M37 11.5 20 20V37.5L37 29Z" fill="var(--cr)"/></symbol></svg>
+
+<nav class="top band" aria-label="Stages">
+  <a class="brand" href="../index.html"><svg class="cube sm" aria-hidden="true"><use href="#cube"/></svg>Unity C# roadmap</a>
+  <div class="links">
+    <a href="csharp.html">C#</a><a href="editor.html">Editor</a><a href="scripting.html" aria-current="page">Scripting</a><a href="small-games.html">Small games</a><a href="architecture.html">Architecture</a><a href="specialize.html">Specialize</a><a href="portfolio.html">Portfolio</a>
+  </div>
+</nav>
+
+<header class="band">
+ <div class="wrap">
+  <p class="crumb"><a href="../index.html">Roadmap</a> / Stage 3 of 7</p>
+  <div class="shgrid">
+   <div>
+    <h1>Make things move, collide and respond with MonoBehaviours</h1>
+    <p class="lead">This is the core of the job. Every gameplay feature is a script the engine calls at the right moment, so learn exactly when Unity calls what.</p>
+   </div>
+   <dl class="facts">
+    <dt>Time</dt><dd>About 6–8 weeks</dd>
+    <dt>Before this</dt><dd><a href="editor.html">Stage 2: the Unity Editor</a></dd>
+    <dt>Progress</dt><dd><span class="count"></span><span class="here">You are here</span><span class="fin">Done</span></dd>
+   </dl>
+  </div>
+ </div>
+</header>
+<div class="scene short">
+  <svg id="scn" role="img" aria-label="The seven stages as a staircase of cubes. The move gizmo marks this stage; blue cubes are finished. Each cube links to its stage page."></svg>
+  <div class="tabs" aria-hidden="true"><span>Scene</span><span>Game</span></div>
+</div>
+
+<main>
+<section class="band" id="skills">
+ <div class="wrap split">
+  <div>
+   <h2>Skills to tick off <span class="count"></span></h2>
+   <ul class="checks">
+    <li><label><input type="checkbox" id="c3-1"><span>Lifecycle order: <code>Awake</code>, <code>OnEnable</code>, <code>Start</code>, <code>Update</code>, <code>FixedUpdate</code>, <code>LateUpdate</code>, <code>OnDisable</code>, <code>OnDestroy</code></span></label></li>
+    <li><label><input type="checkbox" id="c3-2"><span><code>[SerializeField]</code> private fields instead of public fields</span></label></li>
+    <li><label><input type="checkbox" id="c3-3"><span><code>GetComponent</code>, caching references in <code>Awake</code>, <code>[RequireComponent]</code></span></label></li>
+    <li><label><input type="checkbox" id="c3-4"><span><code>Time.deltaTime</code> for movement that's the same at any frame rate</span></label></li>
+    <li><label><input type="checkbox" id="c3-5"><span>Input System actions: Move, Jump, Look, on keyboard and gamepad</span></label></li>
+    <li><label><input type="checkbox" id="c3-6"><span>Rigidbody, colliders, <code>OnCollisionEnter</code> vs <code>OnTriggerEnter</code> (one side needs a Rigidbody)</span></label></li>
+    <li><label><input type="checkbox" id="c3-7"><span><code>Physics.Raycast</code> with layer masks for shooting and ground checks</span></label></li>
+    <li><label><input type="checkbox" id="c3-8"><span><code>Instantiate</code>, <code>Destroy</code> and simple spawners</span></label></li>
+    <li><label><input type="checkbox" id="c3-9"><span>Coroutines and <code>Awaitable</code> for delays and timed sequences</span></label></li>
+    <li><label><input type="checkbox" id="c3-10"><span>UI with uGUI or UI Toolkit (health bar, score, pause menu), plus <code>Animator</code> and <code>AudioSource</code></span></label></li>
+   </ul>
+  </div>
+  <aside class="panel">
+   <h3>Build this</h3>
+   <p>A top-down arena shooter with waves, score and a restart. The full brief is <a href="#project">below</a>.</p>
+   <h3>You're ready when</h3>
+   <p>You can explain why physics code goes in <code>FixedUpdate</code>, and your game plays the same at 30 and 144 fps.</p>
+   <h3>Start with</h3>
+   <p><a href="#first-script">Your first real script</a>, a moving cube explained line by line.</p>
+  </aside>
+ </div>
+</section>
+
+<section class="band sec" id="plan">
+ <div class="wrap">
+  <h2>An eight-week plan</h2>
+  <p class="lead">Follow the Junior Programmer pathway alongside this plan; it covers the same ground with small projects of its own.</p>
+  <ol class="plan">
+   <li><span class="when">Weeks 1–2</span><div><h3>Scripts and the lifecycle</h3><p>Create MonoBehaviours, learn which method Unity calls when, expose settings with <code>[SerializeField]</code>, and find other components with <code>GetComponent</code>. Move things smoothly with <code>Time.deltaTime</code>.</p><p class="ex">Practice: a rotating pickup, a door that opens when a timer runs out, a light that flickers.</p></div></li>
+   <li><span class="when">Week 3</span><div><h3>Input</h3><p>Read actions from the Input System and write the first script below. Add Jump and Look, and test both keyboard and gamepad.</p><p class="ex">Practice: a cube you can drive, jump and turn with either device.</p></div></li>
+   <li><span class="when">Week 4</span><div><h3>Physics</h3><p>Rigidbodies, colliders, triggers, physics materials and layers. Use raycasts for ground checks and hitscan shooting.</p><p class="ex">Practice: a ball rolling through a course with bouncy walls and trigger checkpoints.</p></div></li>
+   <li><span class="when">Week 5</span><div><h3>Spawning and timing</h3><p>Instantiate prefabs, destroy them after a delay, and run timed sequences with coroutines or <code>Awaitable</code>.</p><p class="ex">Practice: a spawner that sends enemies in waves of growing size.</p></div></li>
+   <li><span class="when">Week 6</span><div><h3>UI, animation and audio</h3><p>A health bar and score with uGUI or UI Toolkit, a pause menu, an Animator with a few states, and sound effects with <code>AudioSource</code>.</p><p class="ex">Practice: a HUD that reacts to damage, with a hurt sound and a flash.</p></div></li>
+   <li><span class="when">Weeks 7–8</span><div><h3>The arena shooter</h3><p>Combine everything into the project brief below. Finish it before adding anything extra.</p><p class="ex">Practice: hand it to a friend and watch where they get confused.</p></div></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band sec" id="first-script">
+ <div class="wrap">
+  <h2>Your first real script, line by line</h2>
+  <p class="lead">Create a Universal 3D project, add a Plane and a Cube, save this as <code>PlayerMover.cs</code> (Unity needs the file name to match the class name), drag it onto the Cube and press Play. Move with WASD, the arrow keys or a gamepad stick.</p>
+  <div class="split">
+   <div class="codebox">
+    <div class="codebar"><span>PlayerMover.cs</span><button class="copy" type="button">Copy</button></div>
+<pre><code data-hl>using UnityEngine;
+using UnityEngine.InputSystem;
+
+[RequireComponent(typeof(Rigidbody))]
+public class PlayerMover : MonoBehaviour
+{
+    [SerializeField] float speed = 6f;
+
+    Rigidbody body;
+    InputAction move;
+    Vector2 input;
+
+    void Awake()
+    {
+        body = GetComponent&lt;Rigidbody&gt;();
+        move = InputSystem.actions.FindAction("Move");
+    }
+
+    void Update()
+    {
+        input = move.ReadValue&lt;Vector2&gt;();
+    }
+
+    void FixedUpdate()
+    {
+        Vector3 direction = new Vector3(input.x, 0f, input.y);
+        body.linearVelocity = direction * speed + Vector3.up * body.linearVelocity.y;
+    }
+}</code></pre>
+   </div>
+   <div>
+    <ol class="notes">
+     <li><code>[RequireComponent]</code> adds a Rigidbody when you attach the script and stops it being removed by mistake.</li>
+     <li><code>[SerializeField]</code> shows a private field in the Inspector, so you can tune <code>speed</code> while the game runs.</li>
+     <li><code>Awake</code> looks things up once. Calling <code>GetComponent</code> every frame is a classic beginner cost.</li>
+     <li><code>InputSystem.actions</code> is the project-wide action asset that new Unity 6 projects include, with Move already bound to keys and sticks.</li>
+     <li><code>Update</code> runs once per rendered frame, so read input there.</li>
+     <li><code>FixedUpdate</code> runs on the physics step, 50 times a second by default, so change velocity there. Keeping the old y velocity lets gravity still work.</li>
+     <li>Unity 6 renamed <code>velocity</code> to <code>linearVelocity</code>. Older tutorials use the old name.</li>
+    </ol>
+    <p>If the cube tips over as it slides, tick Freeze Rotation X and Z under the Rigidbody's Constraints.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band sec" id="lifecycle">
+ <div class="wrap">
+  <h2>When Unity calls your methods</h2>
+  <p class="lead">The most useful ones, in the order they run for one object. <code>FixedUpdate</code> can run zero, one or several times in a frame, depending on how long the frame took.</p>
+  <div class="tablewrap">
+   <table class="stack">
+    <thead><tr><th>Method</th><th>When it runs</th><th>Use it for</th></tr></thead>
+    <tbody>
+     <tr><td data-l="Method"><code>Awake</code></td><td data-l="When">Once, when the object loads, even if the script is disabled</td><td data-l="Use for">Caching this object's own components</td></tr>
+     <tr><td data-l="Method"><code>OnEnable</code></td><td data-l="When">Each time the object or script is enabled</td><td data-l="Use for">Subscribing to events</td></tr>
+     <tr><td data-l="Method"><code>Start</code></td><td data-l="When">Once, before the first <code>Update</code>, only if enabled</td><td data-l="Use for">Setup that needs other objects to be ready</td></tr>
+     <tr><td data-l="Method"><code>FixedUpdate</code></td><td data-l="When">On every physics step, 50 per second by default</td><td data-l="Use for">Forces and velocity on Rigidbodies</td></tr>
+     <tr><td data-l="Method"><code>Update</code></td><td data-l="When">Once per rendered frame</td><td data-l="Use for">Input, timers, non-physics movement</td></tr>
+     <tr><td data-l="Method"><code>LateUpdate</code></td><td data-l="When">After every <code>Update</code> has run</td><td data-l="Use for">Cameras that follow a target</td></tr>
+     <tr><td data-l="Method"><code>OnDisable</code></td><td data-l="When">When the object or script is disabled or destroyed</td><td data-l="Use for">Unsubscribing from events</td></tr>
+     <tr><td data-l="Method"><code>OnDestroy</code></td><td data-l="When">Once, just before the object is destroyed</td><td data-l="Use for">Final cleanup</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<section class="band sec" id="ideas">
+ <div class="wrap">
+  <h2>More patterns you'll use every day</h2>
+  <div class="ideas">
+   <div class="idea">
+    <div><h3>Frame-rate independent movement</h3><p><code>Update</code> runs more often on a fast PC than on a slow phone. Multiplying by <code>Time.deltaTime</code>, the seconds since the last frame, turns "per frame" into "per second".</p></div>
+    <div class="codebox"><div class="codebar"><span>Spinner.cs</span><button class="copy" type="button">Copy</button></div>
+<pre><code data-hl>using UnityEngine;
+
+public class Spinner : MonoBehaviour
+{
+    [SerializeField] float degreesPerSecond = 90f;
+
+    void Update()
+    {
+        transform.Rotate(0f, degreesPerSecond * Time.deltaTime, 0f);
+    }
+}</code></pre></div>
+   </div>
+   <div class="idea">
+    <div><h3>Ground checks with a raycast</h3><p>A raycast fires an invisible line and reports what it hits. The layer mask makes it ignore everything except the ground, so the player's own collider doesn't count.</p><p>Set the mask in the Inspector after putting your floors on a Ground layer.</p></div>
+    <div class="codebox"><div class="codebar"><span>GroundCheck.cs</span><button class="copy" type="button">Copy</button></div>
+<pre><code data-hl>using UnityEngine;
+
+public class GroundCheck : MonoBehaviour
+{
+    [SerializeField] LayerMask groundMask;
+    [SerializeField] float distance = 1.1f;
+
+    public bool IsGrounded()
+    {
+        return Physics.Raycast(transform.position, Vector3.down, distance, groundMask);
+    }
+}</code></pre></div>
+   </div>
+   <div class="idea">
+    <div><h3>Pickups with triggers</h3><p>A trigger collider detects overlaps without blocking movement. <code>TryGetComponent</code> checks whether the other object has the component you need, without allocating memory when it doesn't.</p><p>Remember: at least one of the two objects needs a Rigidbody, or no trigger message is sent.</p></div>
+    <div class="codebox"><div class="codebar"><span>Coin.cs</span><button class="copy" type="button">Copy</button></div>
+<pre><code data-hl>using UnityEngine;
+
+public class Coin : MonoBehaviour
+{
+    [SerializeField] int value = 10;
+
+    void OnTriggerEnter(Collider other)
+    {
+        if (other.TryGetComponent(out PlayerScore score))
+        {
+            score.Add(value);
+            Destroy(gameObject);
+        }
+    }
+}</code></pre></div>
+   </div>
+   <div class="idea">
+    <div><h3>Spawning on a timer with a coroutine</h3><p>A coroutine can pause with <code>yield return</code> and carry on later. <code>Start</code> itself can be a coroutine. Creating the <code>WaitForSeconds</code> once avoids making garbage on every loop.</p><p>Unity 6's <code>Awaitable</code> does the same job with <code>async</code> and <code>await</code>.</p></div>
+    <div class="codebox"><div class="codebar"><span>Spawner.cs</span><button class="copy" type="button">Copy</button></div>
+<pre><code data-hl>using System.Collections;
+using UnityEngine;
+
+public class Spawner : MonoBehaviour
+{
+    [SerializeField] GameObject enemyPrefab;
+    [SerializeField] float interval = 2f;
+
+    IEnumerator Start()
+    {
+        var wait = new WaitForSeconds(interval);
+        while (true)
+        {
+            Instantiate(enemyPrefab, transform.position, Quaternion.identity);
+            yield return wait;
+        }
+    }
+}</code></pre></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band sec" id="project">
+ <div class="wrap">
+  <h2>Project brief: a top-down arena shooter</h2>
+  <div class="split">
+   <div>
+    <h3>Must have</h3>
+    <ul class="notes">
+     <li>The player moves with Input System actions and aims at the mouse or with the right stick.</li>
+     <li>Shooting with raycasts or projectile prefabs; enemies take damage and die.</li>
+     <li>Enemies spawn in waves that get harder, with the wave number on screen.</li>
+     <li>A score, a health bar, and a game-over screen with a restart that reloads the scene with <code>SceneManager.LoadScene</code>.</li>
+     <li>Sounds for shooting, hits and deaths, and at least one Animator-driven animation.</li>
+    </ul>
+    <h3 style="margin-top:20px">Stretch goals</h3>
+    <ul class="notes">
+     <li>A pause menu that sets <code>Time.timeScale</code> to 0.</li>
+     <li>A high score saved with <code>PlayerPrefs</code>.</li>
+     <li>Gamepad rumble when the player is hit.</li>
+    </ul>
+   </div>
+   <aside class="panel">
+    <h3>Check yourself before stage 4</h3>
+    <ol>
+     <li>Why should you read input in <code>Update</code> but apply forces in <code>FixedUpdate</code>?</li>
+     <li>What's the difference between a collision and a trigger?</li>
+     <li>Why does <code>transform.position.x = 5</code> fail to compile?</li>
+     <li>What happens to a running coroutine when its GameObject is deactivated?</li>
+    </ol>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section class="band sec" id="mistakes">
+ <div class="wrap">
+  <h2>Mistakes to avoid</h2>
+  <div class="grid2">
+   <div><h3>Moving Rigidbodies with the Transform</h3><p>Setting <code>transform.position</code> on a physics object teleports it and skips collisions. Use velocity, forces or <code>Rigidbody.MovePosition</code>.</p></div>
+   <div><h3>Searching every frame</h3><p><code>GetComponent</code>, <code>Find</code> and <code>FindObjectsByType</code> in <code>Update</code> waste time. Look things up once and keep the reference.</p></div>
+   <div><h3>Triggers that never fire</h3><p>Check that one object has a Rigidbody, that Is Trigger is ticked, and that you didn't mix 2D colliders with the 3D <code>OnTriggerEnter</code>.</p></div>
+   <div><h3>Renaming serialized fields</h3><p>Renaming a field loses the value set in the Inspector. Add <code>[FormerlySerializedAs("oldName")]</code> to keep it.</p></div>
+   <div><h3>Comparing tags with ==</h3><p><code>other.tag == "Player"</code> creates garbage each time. <code>other.CompareTag("Player")</code> doesn't.</p></div>
+   <div><h3>deltaTime in the wrong place</h3><p>Velocity is already measured per second, so don't multiply it by <code>Time.deltaTime</code>. Do multiply distances you add by hand in <code>Update</code>.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band sec" id="resources">
+ <div class="wrap">
+  <h2>Learn from</h2>
+  <ul class="res">
+   <li><a href="https://learn.unity.com/pathway/junior-programmer">Junior Programmer pathway</a><span>Unity Learn's free programming course, from first script to a published game.</span></li>
+   <li><a href="https://docs.unity3d.com/ScriptReference/">Scripting API reference</a><span>Every Unity class and method, with examples.</span></li>
+   <li><a href="https://docs.unity3d.com/Manual/ExecutionOrder.html">Order of execution</a><span>The full diagram of when Unity calls each event function.</span></li>
+   <li><a href="https://catlikecoding.com/unity/tutorials/">Catlike Coding tutorials</a><span>Deep written tutorials; start with the basics series.</span></li>
+  </ul>
+ </div>
+</section>
+
+<nav class="band sec" aria-label="Stage pages">
+ <div class="wrap pager">
+  <a href="editor.html"><small>Previous: stage 2</small><strong>The Unity Editor</strong></a>
+  <a class="next" href="small-games.html"><small>Next: stage 4</small><strong>Small finished games</strong></a>
+ </div>
+</nav>
+</main>
+
+<footer class="band">
+ <div class="wrap foot" style="padding-top:20px">
+  <p>Time estimates assume about 10 hours a week. Ticks are saved in this browser only.</p>
+  <a href="https://github.com/VAGaming/unity-csharp-roadmap">Source on GitHub</a>
+ </div>
+</footer>
+<script src="../js/main.js"></script>
+</body>
+</html>

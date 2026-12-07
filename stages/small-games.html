@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage 4: Small Finished Games</title>
+<meta name="description" content="Stage 4 of the Unity C# roadmap: finish three small games, enter a game jam and publish on itch.io.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-root="../" data-stage="4">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cube" viewBox="0 0 40 40"><path d="M20 3 37 11.5 20 20 3 11.5Z" fill="var(--ct)" stroke="rgba(0,0,0,.18)" stroke-width=".8"/><path d="M3 11.5 20 20V37.5L3 29Z" fill="var(--cl)"/><path d="M37 11.5 20 20V37.5L37 29Z" fill="var(--cr)"/></symbol></svg>
+
+<nav class="top band" aria-label="Stages">
+  <a class="brand" href="../index.html"><svg class="cube sm" aria-hidden="true"><use href="#cube"/></svg>Unity C# roadmap</a>
+  <div class="links">
+    <a href="csharp.html">C#</a><a href="editor.html">Editor</a><a href="scripting.html">Scripting</a><a href="small-games.html" aria-current="page">Small games</a><a href="architecture.html">Architecture</a><a href="specialize.html">Specialize</a><a href="portfolio.html">Portfolio</a>
+  </div>
+</nav>
+
+<header class="band">
+ <div class="wrap">
+  <p class="crumb"><a href="../index.html">Roadmap</a> / Stage 4 of 7</p>
+  <div class="shgrid">
+   <div>
+    <h1>Finish small games instead of starting a big one</h1>
+    <p class="lead">Finishing is its own skill: menus, restarts, saving, builds and the last 10% of bugs. Three tiny games you completed teach more, and impress more, than one ambitious project stuck at 40%.</p>
+   </div>
+   <dl class="facts">
+    <dt>Time</dt><dd>About 2–3 months</dd>
+    <dt>Before this</dt><dd><a href="scripting.html">Stage 3: Unity scripting</a></dd>
+    <dt>Progress</dt><dd><span class="count"></span><span class="here">You are here</span><span class="fin">Done</span></dd>
+   </dl>
+  </div>
+ </div>
+</header>
+<div class="scene short">
+  <svg id="scn" role="img" aria-label="The seven stages as a staircase of cubes. The move gizmo marks this stage; blue cubes are finished. Each cube links to its stage page."></svg>
+  <div class="tabs" aria-hidden="true"><span>Scene</span><span>Game</span></div>
+</div>
+
+<main>
+<section class="band" id="skills">
+ <div class="wrap split">
+  <div>
+   <h2>Skills to tick off <span class="count"></span></h2>
+   <ul class="checks">
+    <li><label><input type="checkbox" id="c4-1"><span>Finish a brick-breaker style game in under two weeks</span></label></li>
+    <li><label><input type="checkbox" id="c4-2"><span>Finish a 2D platformer with three levels, tilemaps and checkpoints</span></label></li>
+    <li><label><input type="checkbox" id="c4-3"><span>Finish a phone-sized game, an endless runner or a puzzle, with touch input</span></label></li>
+    <li><label><input type="checkbox" id="c4-4"><span>Give every game a main menu, pause, settings and a game-over loop</span></label></li>
+    <li><label><input type="checkbox" id="c4-5"><span>Save progress as JSON with <code>JsonUtility</code>, and settings with <code>PlayerPrefs</code></span></label></li>
+    <li><label><input type="checkbox" id="c4-6"><span>Add game feel: screen shake, particles, hit pause, sound, eased UI</span></label></li>
+    <li><label><input type="checkbox" id="c4-7"><span>Enter a game jam and submit something, however rough</span></label></li>
+    <li><label><input type="checkbox" id="c4-8"><span>Publish Web builds on itch.io and watch five people play without helping them</span></label></li>
+   </ul>
+  </div>
+  <aside class="panel">
+   <h3>Build this</h3>
+   <p>Three complete games, each scoped so you can finish it in two to four weeks. See <a href="#games">the three games</a> below.</p>
+   <h3>You're ready when</h3>
+   <p>Strangers have played your games from title screen to ending, and you fixed what confused them.</p>
+   <h3>Scope rules</h3>
+   <ul>
+    <li>One core mechanic per game.</li>
+    <li>Placeholder art from free packs; no custom art until it plays well.</li>
+    <li>Cut features before you cut polish.</li>
+    <li>Set a deadline and ship whatever exists on that day.</li>
+   </ul>
+  </aside>
+ </div>
+</section>
+
+<section class="band sec" id="games">
+ <div class="wrap">
+  <h2>The three games</h2>
+  <p class="lead">Each one teaches a different set of skills. Keep the "must have" lists short and finish them completely.</p>
+  <div class="tablewrap">
+   <table class="stack">
+    <thead><tr><th>Game</th><th>What it teaches</th><th>Must have</th><th>Time</th></tr></thead>
+    <tbody>
+     <tr><td data-l="Game">Brick-breaker</td><td data-l="Teaches">Physics bounces, collisions, game states</td><td data-l="Must have">Paddle, ball, bricks, lives, win and lose screens</td><td data-l="Time">1–2 weeks</td></tr>
+     <tr><td data-l="Game">2D platformer</td><td data-l="Teaches">Tilemaps, 2D physics, camera follow, checkpoints, coyote time</td><td data-l="Must have">Three levels, one enemy type, collectibles, checkpoints</td><td data-l="Time">3–4 weeks</td></tr>
+     <tr><td data-l="Game">Phone game</td><td data-l="Teaches">Touch input, spawning or level data, safe areas, mobile builds</td><td data-l="Must have">Touch controls, score, instant restart, runs on a real phone</td><td data-l="Time">3–4 weeks</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <h3 style="margin-top:32px">The finish checklist, for every game</h3>
+  <ul class="notes cols2">
+   <li>Title screen with Play and Quit</li>
+   <li>Pause menu</li>
+   <li>Settings with at least a volume slider</li>
+   <li>Win and game-over screens</li>
+   <li>Restart without relaunching the game</li>
+   <li>Controls shown on screen</li>
+   <li>Credits for any assets you used</li>
+   <li>A build that works outside the Editor</li>
+  </ul>
+ </div>
+</section>
+
+<section class="band sec" id="plan">
+ <div class="wrap">
+  <h2>A three-month plan</h2>
+  <ol class="plan">
+   <li><span class="when">Weeks 1–2</span><div><h3>Brick-breaker</h3><p>Build the core loop in the first few days, then spend the rest on menus, sound and the finish checklist.</p><p class="ex">Done when: a friend can play it start to finish without you explaining anything.</p></div></li>
+   <li><span class="when">Week 3</span><div><h3>Your first game jam</h3><p>Pick a jam on itch.io that runs over a weekend. Use only what you already know and submit before the deadline, even if it's rough.</p><p class="ex">Done when: it's submitted and you've played and rated five other entries.</p></div></li>
+   <li><span class="when">Weeks 4–7</span><div><h3>2D platformer</h3><p>Tilemaps, a character controller with coyote time and jump buffering, a camera that follows smoothly, checkpoints and saving.</p><p class="ex">Done when: three levels are beatable and progress survives quitting.</p></div></li>
+   <li><span class="when">Weeks 8–11</span><div><h3>Phone game</h3><p>Touch input, a portrait layout that respects the screen's safe area, and a build installed on a real phone.</p><p class="ex">Done when: it runs smoothly on the oldest phone you can borrow.</p></div></li>
+   <li><span class="when">Week 12</span><div><h3>Publish and playtest</h3><p>Upload Web builds of all three games to itch.io, watch at least five people play, and fix the three biggest problems.</p><p class="ex">Done when: all three pages are public and you've written down what you'd change.</p></div></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band sec" id="ideas">
+ <div class="wrap">
+  <h2>Code you'll need for every game</h2>
+  <div class="ideas">
+   <div class="idea">
+    <div><h3>Saving with JSON</h3><p><code>JsonUtility</code> turns a <code>[Serializable]</code> class into text and back. <code>Application.persistentDataPath</code> is a folder Unity guarantees you can write to on every platform.</p><p>Use <code>PlayerPrefs</code> for small settings such as volume, not for game progress.</p></div>
+    <div class="codebox"><div class="codebar"><span>SaveSystem.cs</span><button class="copy" type="button">Copy</button></div>
+<pre><code data-hl>using System.IO;
+using UnityEngine;
+
+[System.Serializable]
+public class SaveData
+{
+    public int highScore;
+    public int levelReached;
+}
+
+public static class SaveSystem
+{
+    static string FilePath => Path.Combine(Application.persistentDataPath, "save.json");
+
+    public static void Save(SaveData data)
+    {
+        File.WriteAllText(FilePath, JsonUtility.ToJson(data));
+    }
+
+    public static SaveData Load()
+    {
+        if (!File.Exists(FilePath)) return new SaveData();
+        return JsonUtility.FromJson&lt;SaveData&gt;(File.ReadAllText(FilePath));
+    }
+}</code></pre></div>
+   </div>
+   <div class="idea">
+    <div><h3>Hit pause, the cheapest game feel</h3><p>Freezing the game for a few hundredths of a second when a hit lands makes it feel heavy. <code>WaitForSecondsRealtime</code> keeps counting while <code>Time.timeScale</code> is 0.</p><p>Pair it with a small screen shake and a sound, and hits feel twice as strong.</p></div>
+    <div class="codebox"><div class="codebar"><span>HitPause.cs</span><button class="copy" type="button">Copy</button></div>
+<pre><code data-hl>using System.Collections;
+using UnityEngine;
+
+public class HitPause : MonoBehaviour
+{
+    public void Play(float seconds = 0.06f)
+    {
+        StartCoroutine(Pause(seconds));
+    }
+
+    IEnumerator Pause(float seconds)
+    {
+        Time.timeScale = 0f;
+        yield return new WaitForSecondsRealtime(seconds);
+        Time.timeScale = 1f;
+    }
+}</code></pre></div>
+   </div>
+   <div class="idea">
+    <div><h3>Coyote time for platformers</h3><p>Players press jump a moment after running off a ledge and expect it to work. Remembering when the player was last on the ground and allowing a short grace period makes controls feel fair.</p><p>Jump buffering is the same trick in reverse: remember a jump pressed just before landing.</p></div>
+    <div class="codebox"><div class="codebar"><span>PlayerJump.cs</span><button class="copy" type="button">Copy</button></div>
+<pre><code data-hl>[SerializeField] float coyoteTime = 0.1f;
+float lastGroundedTime = -1f;
+
+void Update()
+{
+    if (groundCheck.IsGrounded()) lastGroundedTime = Time.time;
+
+    bool canJump = Time.time - lastGroundedTime &lt;= coyoteTime;
+    if (canJump &amp;&amp; jumpAction.WasPressedThisFrame())
+    {
+        Jump();
+        lastGroundedTime = -1f;
+    }
+}</code></pre></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band sec" id="publish">
+ <div class="wrap">
+  <h2>Publishing a Web build on itch.io</h2>
+  <div class="split">
+   <ol class="notes">
+    <li>Open File &gt; Build Profiles, switch to the Web platform and build into an empty folder.</li>
+    <li>Zip the contents of that folder so <code>index.html</code> sits at the top level of the zip, not inside another folder.</li>
+    <li>Create a new project on itch.io, set its kind to HTML, upload the zip and tick "This file will be played in the browser".</li>
+    <li>Set the embed size to your game's resolution and turn on the fullscreen button.</li>
+    <li>Open the page in a private window to check it loads, then publish.</li>
+   </ol>
+   <aside class="panel">
+    <h3>If the page stays blank</h3>
+    <p>Turn on Decompression Fallback under Player Settings &gt; Publishing Settings, rebuild and upload again.</p>
+    <h3>Running a playtest</h3>
+    <ul>
+     <li>Say nothing once they start. Your silence is the test.</li>
+     <li>Write down every place they hesitate or get stuck.</li>
+     <li>Ask what they thought the goal was before you explain it.</li>
+     <li>Fix the three biggest problems before adding anything new.</li>
+    </ul>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section class="band sec" id="mistakes">
+ <div class="wrap">
+  <h2>Mistakes to avoid</h2>
+  <div class="grid2">
+   <div><h3>Starting your dream game now</h3><p>Big projects stall at the boring parts you haven't practised yet. Save the dream game for when you've finished three small ones.</p></div>
+   <div><h3>Adding features at the end</h3><p>New features in the last week bring new bugs and no time to fix them. Freeze features early and spend the end on polish.</p></div>
+   <div><h3>Only testing in the Editor</h3><p>Builds behave differently: missing scenes in the build list, different frame rates, browser limits. Build early and often.</p></div>
+   <div><h3>Days spent on art</h3><p>Grey boxes and free asset packs are fine. Players forgive plain art far sooner than unclear controls.</p></div>
+   <div><h3>No menus or restart</h3><p>A game without a title screen and a restart feels unfinished, however good the gameplay is.</p></div>
+   <div><h3>Explaining during playtests</h3><p>If you have to explain it, the game didn't. Note the confusion and fix the game instead.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band sec" id="resources">
+ <div class="wrap">
+  <h2>Learn from</h2>
+  <ul class="res">
+   <li><a href="https://itch.io/jams">itch.io game jams</a><span>A new jam starts almost every day, from 48 hours to a month.</span></li>
+   <li><a href="https://globalgamejam.org/">Global Game Jam</a><span>A yearly weekend jam, in person around the world and online.</span></li>
+   <li><a href="https://ldjam.com/">Ludum Dare</a><span>A long-running jam with a solo 48-hour compo and a 72-hour team jam.</span></li>
+   <li><a href="https://itch.io/docs/creators/html5">itch.io HTML5 upload guide</a><span>The official guide to uploading browser games.</span></li>
+  </ul>
+ </div>
+</section>
+
+<nav class="band sec" aria-label="Stage pages">
+ <div class="wrap pager">
+  <a href="scripting.html"><small>Previous: stage 3</small><strong>Unity scripting</strong></a>
+  <a class="next" href="architecture.html"><small>Next: stage 5</small><strong>Architecture and tools</strong></a>
+ </div>
+</nav>
+</main>
+
+<footer class="band">
+ <div class="wrap foot" style="padding-top:20px">
+  <p>Time estimates assume about 10 hours a week. Ticks are saved in this browser only.</p>
+  <a href="https://github.com/VAGaming/unity-csharp-roadmap">Source on GitHub</a>
+ </div>
+</footer>
+<script src="../js/main.js"></script>
+</body>
+</html>
