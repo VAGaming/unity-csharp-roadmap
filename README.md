@@ -19,18 +19,3 @@ Seven stages, each with a checklist of skills, a project to build, a sign that y
 At the top, a Unity Scene-view style picture shows the stages as a staircase of cubes. Cubes turn blue as you tick off skills, and the move gizmo marks your current stage.
 
 The content targets Unity 6. Time estimates assume about 10 hours a week.
-
-## How it works
-
-- Everything is in one file, `index.html`: HTML, CSS and plain JavaScript, with no build step or dependencies.
-- Fonts load from Google Fonts. All other parts work offline.
-- Ticked skills are saved in the visitor's browser (`localStorage`), so progress stays on that device and is never sent anywhere.
-- It follows the browser's light or dark setting.
-
-## Run it locally
-
-Open `index.html` in a browser.
-
-## Update the live site
-
-Edit `index.html`, then commit and push to `main`. GitHub Pages republishes the site in about a minute.
