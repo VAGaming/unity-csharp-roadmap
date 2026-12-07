@@ -31,6 +31,33 @@
   let st = [], cur = 0, lastSel = -1;
   const svg = $('scn');
   const hud = document.querySelector('.hud');
+
+  // Keep the picture still between pages. Each page opens at the top and the text above the picture differs in
+  // height, so clicking a link in the picture would make the whole screen jump. Remember where the picture sat on
+  // screen when the link was clicked, and scroll the next page so it sits in the same place.
+  const sceneBox = document.querySelector('.scene');
+  const ANCHOR_KEY = 'unity-roadmap-scene-top';
+  if (sceneBox) {
+    sceneBox.addEventListener('click', e => {
+      if (!e.target.closest('a') || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      try { sessionStorage.setItem(ANCHOR_KEY, String(sceneBox.getBoundingClientRect().top)); } catch (err) {}
+    });
+    let anchor = null;
+    try { anchor = sessionStorage.getItem(ANCHOR_KEY); sessionStorage.removeItem(ANCHOR_KEY); } catch (err) {}
+    if (anchor !== null) {
+      let userScrolled = false;
+      ['wheel', 'touchstart', 'keydown'].forEach(t => addEventListener(t, () => { userScrolled = true; }, {once: true, passive: true}));
+      const place = () => {
+        if (!userScrolled) scrollTo({top: scrollY + sceneBox.getBoundingClientRect().top - Number(anchor), behavior: 'instant'});
+      };
+      place();
+      // Web fonts arrive after the first layout and change the title's height, so re-place whenever the page
+      // resizes in its first two seconds. This runs before the browser paints, so the picture never visibly moves.
+      const settle = new ResizeObserver(place);
+      settle.observe(document.body);
+      setTimeout(() => settle.disconnect(), 2000);
+    }
+  }
   const viewButtons = [...document.querySelectorAll('[data-view]')];
   const VIEW_KEY = 'unity-roadmap-view';
   const sceneLabel = svg ? svg.getAttribute('aria-label') : '';
