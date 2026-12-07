@@ -30,13 +30,18 @@
 
   let st = [], cur = 0, lastSel = -1;
   const svg = $('scn');
+  const hud = document.querySelector('.hud');
+  const viewButtons = [...document.querySelectorAll('[data-view]')];
+  const VIEW_KEY = 'unity-roadmap-view';
+  const sceneLabel = svg ? svg.getAttribute('aria-label') : '';
+  let view = 'scene';
+  try { if (localStorage.getItem(VIEW_KEY) === 'game') view = 'game'; } catch (e) {}
   const COL = {done: ['#7fb2ff', '#3f7fe0', '#2c5fb0'], now: ['#eceef1', '#b7bbc2', '#8b8f97'], todo: ['#5b5e66', '#43464d', '#36383e']};
   const stateOf = i => st[i].d === st[i].n ? 'done' : i === cur ? 'now' : 'todo';
 
-  const draw = () => {
-    if (!svg) return;
-    const W = svg.clientWidth, H = svg.clientHeight, n = STAGES.length;
-    if (!W || !H) return;
+  // Scene view: the editor's iso staircase, with the move gizmo on the selected stage.
+  const drawScene = (W, H) => {
+    const n = STAGES.length;
     const sel = pageStage >= 0 ? pageStage : cur;
     const mL = W * .05, s = W * .9 / n, a = Math.min(s * .4, 72, H * .14), b = a / 2, cy = H - 22 - b;
     const narrow = s < 88, hMax = cy - b - (narrow ? 62 : 76), hMin = Math.max(14, hMax * .12);
@@ -74,6 +79,63 @@
     lastSel = sel;
   };
 
+  // Game view: the player's camera. A side-on level of seven platforms, your capsule on your current stage.
+  const GAME_COL = {done: ['#9cc4ff', '#2c5fb0', '#234c8d', '#fff'], now: ['#ffffff', '#b7bbc2', '#8b8f97', '#1c1d21'], todo: ['#6b6f77', '#43464d', '#36383e', '#d0d3d8']};
+  const drawGame = (W, H) => {
+    const n = STAGES.length, mL = W * .05, s = W * .9 / n, pw = s * .72, dep = Math.min(10, s * .12);
+    const groundY = H - 18;
+    const hudBottom = hud && !hud.hidden ? hud.offsetTop + hud.offsetHeight : 44;
+    // Leave room above the tallest platform for the capsule and the goal flag, clear of the HUD.
+    const hMax = Math.max(48, groundY - hudBottom - 50), hMin = Math.max(24, hMax * .16);
+    const hOf = i => hMin + (hMax - hMin) * i / (n - 1), xOf = i => mL + s * i + (s - pw) / 2;
+    const hill = (base, amp, f, ph) => {
+      let d = `M0 ${groundY}`;
+      for (let x = 0; x <= W + 8; x += 8) d += `L${x} ${(groundY - base - amp * Math.sin(x * f + ph) - amp * .5 * Math.sin(x * f * 2.7 + ph * 2)).toFixed(1)}`;
+      return d + `L${W} ${groundY}Z`;
+    };
+    const cloud = (cx, cy, r) => `<g fill="#fff" opacity=".7"><ellipse cx="${cx}" cy="${cy}" rx="${r * 1.6}" ry="${r * .7}"/>` +
+      `<ellipse cx="${cx - r * .5}" cy="${cy - r * .35}" rx="${r * .8}" ry="${r * .6}"/><ellipse cx="${cx + r * .45}" cy="${cy - r * .45}" rx="${r * .9}" ry="${r * .7}"/></g>`;
+    let plats = '';
+    STAGES.forEach((stage, i) => {
+      const [t, f, sd, tx] = GAME_COL[stateOf(i)], x = xOf(i), h = hOf(i), top = groundY - h;
+      plats += `<a href="${url(i)}" aria-label="Stage ${i + 1}: ${esc(stage.name)}">` +
+        `<path fill="${sd}" d="M${x + pw} ${top}l${dep} ${-dep}V${groundY - dep}L${x + pw} ${groundY}Z"/>` +
+        `<path fill="${t}" d="M${x} ${top}l${dep} ${-dep}h${pw}l${-dep} ${dep}Z"/>` +
+        `<rect x="${x}" y="${top}" width="${pw}" height="${h}" fill="${f}"/>` +
+        `<text class="num" x="${x + pw / 2}" y="${top + 18}" fill="${tx}">${i + 1}</text></a>`;
+    });
+    const last = n - 1, fx = xOf(last) + pw * .8, fy = groundY - hOf(last) - dep / 2;
+    const flag = `<g aria-hidden="true"><path d="M${fx} ${fy}V${fy - 40}" stroke="#e6e7ea" stroke-width="2.5"/><path d="M${fx} ${fy - 40}l22 7l-22 7Z" fill="#e5484d"/></g>`;
+    const cw = Math.min(18, pw * .4), ch = cw * 2, px = xOf(cur) + pw * (cur === last ? .36 : .5), py = groundY - hOf(cur) - dep / 2;
+    const hero = `<g aria-hidden="true"><ellipse cx="${px}" cy="${py}" rx="${cw * .75}" ry="2.5" fill="rgba(0,0,0,.3)"/><g class="hero">` +
+      `<rect x="${px - cw / 2}" y="${py - ch}" width="${cw}" height="${ch}" rx="${cw / 2}" fill="url(#cap)"/>` +
+      `<rect x="${px + cw * .02}" y="${py - ch + cw * .55}" width="${cw * .38}" height="${cw * .2}" rx="${cw * .1}" fill="#1c1d21"/></g></g>`;
+    svg.innerHTML =
+      `<defs><linearGradient id="gsky" x2="0" y2="1"><stop offset="0" stop-color="#3e6fa8"/><stop offset="1" stop-color="#a9c6e2"/></linearGradient>` +
+      `<linearGradient id="cap" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9bdc4"/></linearGradient></defs>` +
+      `<rect width="${W}" height="${groundY}" fill="url(#gsky)"/>` +
+      cloud(W * .14, hudBottom + 34, 16) + cloud(W * .47, hudBottom + 22, 12) + cloud(W * .74, hudBottom + 46, 14) +
+      `<path d="${hill(H * .2, H * .04, .009, 1)}" fill="#86a9cb"/><path d="${hill(H * .1, H * .035, .014, 3)}" fill="#6a8fb5"/>` +
+      `<rect y="${groundY}" width="${W}" height="${H - groundY}" fill="#2f3238"/>` + plats + flag + hero;
+  };
+
+  const draw = () => {
+    if (!svg) return;
+    const W = svg.clientWidth, H = svg.clientHeight;
+    if (!W || !H) return;
+    if (view === 'game') drawGame(W, H); else drawScene(W, H);
+  };
+
+  const applyView = () => {
+    viewButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
+    if (hud) hud.hidden = view !== 'game';
+    if (svg) svg.setAttribute('aria-label', view === 'game'
+      ? 'Game view: the seven stages as platforms, with your character standing on your current stage. Each platform links to its stage page.'
+      : sceneLabel);
+    lastSel = -1;
+    draw();
+  };
+
   const update = () => {
     st = STAGES.map((stage, i) => {
       let d = 0;
@@ -94,6 +156,15 @@
       $('ptext').textContent = `${d} of ${n} skills ticked`;
       $('now').textContent = all ? 'the job hunt: every stage is done' : `Stage ${cur + 1}, ${STAGES[cur].name}`;
       $('now').href = url(all ? STAGES.length - 1 : cur);
+    }
+    if (hud) {
+      const x = st[cur], go = hud.querySelector('.hud-go');
+      hud.querySelector('.hud-st').textContent = all ? 'All 7 stages done' : `Stage ${cur + 1}`;
+      hud.querySelector('.hud-nm').textContent = all ? '' : `: ${STAGES[cur].name}`;
+      hud.querySelector('.hud-bar i').style.width = Math.round(x.d / x.n * 100) + '%';
+      hud.querySelector('.hud-n').textContent = all ? '' : `${x.d}/${x.n}`;
+      go.textContent = all ? 'Review' : x.d ? 'Continue' : 'Start';
+      go.href = url(cur);
     }
     draw();
   };
@@ -151,7 +222,14 @@
     setTimeout(() => { btn.textContent = 'Copy'; }, 1800);
   }));
 
+  viewButtons.forEach(b => b.addEventListener('click', () => {
+    view = b.dataset.view;
+    try { localStorage.setItem(VIEW_KEY, view); } catch (e) {}
+    applyView();
+  }));
+
   update();
+  applyView();
   if (svg) {
     const sceneObserver = new ResizeObserver(draw);
     sceneObserver.observe(svg);
