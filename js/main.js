@@ -37,6 +37,25 @@
   let view = 'scene';
   try { if (localStorage.getItem(VIEW_KEY) === 'game') view = 'game'; } catch (e) {}
   const COL = {done: ['#7fb2ff', '#3f7fe0', '#2c5fb0'], now: ['#eceef1', '#b7bbc2', '#8b8f97'], todo: ['#5b5e66', '#43464d', '#36383e']};
+  // Light comes from the upper left (left faces are brighter), so shadows fall right and slightly back.
+  // Screen offset of a shadow per pixel of cube height.
+  const SHADOW = [.62, -.14];
+  // Convex hull (monotone chain), used to turn a cube's footprint plus its displaced top into one shadow shape.
+  const hull = pts => {
+    pts = pts.slice().sort((p, q) => p[0] - q[0] || p[1] - q[1]);
+    const cross = (o, p, q) => (p[0] - o[0]) * (q[1] - o[1]) - (p[1] - o[1]) * (q[0] - o[0]);
+    const half = list => {
+      const out = [];
+      for (const p of list) {
+        while (out.length > 1 && cross(out[out.length - 2], out[out.length - 1], p) <= 0) out.pop();
+        out.push(p);
+      }
+      out.pop();
+      return out;
+    };
+    return [...half(pts), ...half(pts.reverse())];
+  };
+  console.assert(hull([[0, 0], [2, 0], [2, 2], [0, 2], [1, 1]]).length === 4, 'hull should drop interior points');
   const stateOf = i => st[i].d === st[i].n ? 'done' : i === cur ? 'now' : 'todo';
 
   // Scene view: the editor's iso staircase, with the move gizmo on the selected stage.
@@ -51,8 +70,10 @@
     for (let c = -W / 2; c < H - hz; c += d) grid += `M0 ${hz + c}L${W} ${hz + c + W / 2}`;
     for (let c = 0; c < H - hz + W / 2; c += d) grid += `M0 ${hz + c}L${W} ${hz + c - W / 2}`;
     STAGES.forEach((stage, i) => {
-      const k = stateOf(i), [t, l, r] = COL[k], cx = xOf(i), h = hOf(i), L = h * .45;
-      shade += `<path d="M${cx - a} ${cy}L${cx} ${cy + b}L${cx - L} ${cy + b + L * .15}L${cx - a - L} ${cy + L * .15}Z"/>`;
+      const k = stateOf(i), [t, l, r] = COL[k], cx = xOf(i), h = hOf(i);
+      const foot = [[cx, cy - b], [cx + a, cy], [cx, cy + b], [cx - a, cy]];
+      const cast = foot.map(([x, y]) => [x + h * SHADOW[0], y + h * SHADOW[1]]);
+      shade += `<path d="M${hull([...foot, ...cast]).map(p => p.join(' ')).join('L')}Z"/>`;
       blocks += `<a href="${url(i)}" aria-label="Stage ${i + 1}: ${esc(stage.name)}">` +
         `<path fill="${l}" d="M${cx - a} ${cy - h}L${cx} ${cy + b - h}V${cy + b}L${cx - a} ${cy}Z"/>` +
         `<path fill="${r}" d="M${cx} ${cy + b - h}L${cx + a} ${cy - h}V${cy}L${cx} ${cy + b}Z"/>` +
@@ -64,12 +85,13 @@
     svg.innerHTML =
       `<defs><linearGradient id="sky" x2="0" y2="1"><stop offset="0" stop-color="#3b3f47"/><stop offset="1" stop-color="#2b2d32"/></linearGradient>` +
       `<linearGradient id="fog" x2="0" y2="1"><stop offset="0" stop-color="#2b2d32"/><stop offset="1" stop-color="#2b2d32" stop-opacity="0"/></linearGradient>` +
+      `<linearGradient id="shd" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity=".05"/></linearGradient>` +
       `<clipPath id="floor"><rect y="${hz}" width="${W}" height="${H - hz}"/></clipPath>` +
       mk('mx', '#ef5a5f') + mk('my', '#5cc66a') + mk('mz', '#4d93ff') + `</defs>` +
       `<rect width="${W}" height="${hz}" fill="url(#sky)"/><rect y="${hz}" width="${W}" height="${H - hz}" fill="#24262a"/>` +
       `<path clip-path="url(#floor)" d="${grid}" stroke="#3b3e45" fill="none"/>` +
       `<rect y="${hz}" width="${W}" height="${(H - hz) * .45}" fill="url(#fog)"/>` +
-      `<g fill="rgba(0,0,0,.32)">${shade}</g>${blocks}` +
+      `<g fill="url(#shd)">${shade}</g>${blocks}` +
       `<g class="giz${lastSel >= 0 && sel !== lastSel ? ' pop' : ''}" stroke-width="3" stroke-linecap="round" aria-hidden="true">` +
       `<path d="M${gx} ${gy}l24 12" stroke="#ef5a5f" marker-end="url(#mx)"/>` +
       `<path d="M${gx} ${gy}l24 -12" stroke="#4d93ff" marker-end="url(#mz)"/>` +
