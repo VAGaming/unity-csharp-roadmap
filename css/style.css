@@ -87,7 +87,6 @@ button:hover{border-color:var(--mut)}
 .scene text.done{fill:#a9c9ff}
 .scene text.now{fill:#fff;font-weight:600}
 .scene text.num{stroke:none;font-weight:600;font-size:13px}
-.scene text.sel{fill:#fff;font-weight:600}
 .scene a:hover{filter:brightness(1.2)}
 .scene a:focus-visible path,.scene a:focus-visible rect{stroke:#fff;stroke-width:2}
 .tabs{position:absolute;top:0;left:max(5vw,16px);display:flex}

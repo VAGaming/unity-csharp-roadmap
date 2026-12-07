@@ -101,14 +101,16 @@
     lastSel = sel;
   };
 
-  // Game view: the player's camera. A side-on level of seven platforms, your capsule on your current stage.
+  // Game view: the player's camera. A side-on level of seven platforms. The capsule stands on the stage you're viewing
+  // (on the home page, your current stage) and jumps to a platform when you click it.
+  let game = null, jumping = false;
   const GAME_COL = {done: ['#9cc4ff', '#2c5fb0', '#234c8d', '#fff'], now: ['#ffffff', '#b7bbc2', '#8b8f97', '#1c1d21'], todo: ['#6b6f77', '#43464d', '#36383e', '#d0d3d8']};
   const drawGame = (W, H) => {
     const n = STAGES.length, mL = W * .05, s = W * .9 / n, pw = s * .72, dep = Math.min(10, s * .12);
     const groundY = H - 18;
     const hudBottom = hud && !hud.hidden ? hud.offsetTop + hud.offsetHeight : 44;
-    // Leave room above the tallest platform for the capsule, the goal flag and the "This page" marker, clear of the HUD.
-    const hMax = Math.max(48, groundY - hudBottom - 68), hMin = Math.max(24, hMax * .16);
+    // Leave room above the tallest platform for the capsule and the goal flag, clear of the HUD.
+    const hMax = Math.max(48, groundY - hudBottom - 50), hMin = Math.max(24, hMax * .16);
     const hOf = i => hMin + (hMax - hMin) * i / (n - 1), xOf = i => mL + s * i + (s - pw) / 2;
     const hill = (base, amp, f, ph) => {
       let d = `M0 ${groundY}`;
@@ -130,28 +132,40 @@
     });
     const last = n - 1, fx = xOf(last) + pw * .8, fy = groundY - hOf(last) - dep / 2;
     const flag = `<g aria-hidden="true"><path d="M${fx} ${fy}V${fy - 40}" stroke="#e6e7ea" stroke-width="2.5"/><path d="M${fx} ${fy - 40}l22 7l-22 7Z" fill="#e5484d"/></g>`;
-    const cw = Math.min(18, pw * .4), ch = cw * 2, px = xOf(cur) + pw * (cur === last ? .36 : .5), py = groundY - hOf(cur) - dep / 2;
-    let marker = '';
-    if (pageStage >= 0) {
-      // Sits above whatever is already on the platform: the capsule, the flag, or nothing.
-      const mx = xOf(pageStage) + pw / 2, top = groundY - hOf(pageStage) - dep;
-      let my = top - 10;
-      if (pageStage === cur) my = Math.min(my, py - ch - 10);
-      if (pageStage === last) my = Math.min(my, fy - 50);
-      marker = `<g aria-hidden="true">` + (s < 88
-        ? `<path d="M${mx - 7} ${my - 10}h14l-7 9Z" fill="#fff" stroke="#25272c" stroke-width="1.5"/>`
-        : `<text class="sel" x="${mx}" y="${my}">This page</text>`) + `</g>`;
-    }
-    const hero = `<g aria-hidden="true"><ellipse cx="${px}" cy="${py}" rx="${cw * .75}" ry="2.5" fill="rgba(0,0,0,.3)"/><g class="capsule">` +
+    // Where the capsule stands on platform i: centred, or left of the flag on the last one.
+    const spot = i => [xOf(i) + pw * (i === last ? .36 : .5), groundY - hOf(i) - dep / 2];
+    const at = pageStage >= 0 ? pageStage : cur, [px, py] = spot(at), cw = Math.min(18, pw * .4), ch = cw * 2;
+    game = {spot, at};
+    const hero = `<g aria-hidden="true"><ellipse class="shadow" cx="${px}" cy="${py}" rx="${cw * .75}" ry="2.5" fill="rgba(0,0,0,.3)"/><g class="lift"><g class="capsule">` +
       `<rect x="${px - cw / 2}" y="${py - ch}" width="${cw}" height="${ch}" rx="${cw / 2}" fill="url(#cap)"/>` +
-      `<rect x="${px + cw * .02}" y="${py - ch + cw * .55}" width="${cw * .38}" height="${cw * .2}" rx="${cw * .1}" fill="#1c1d21"/></g></g>`;
+      `<rect x="${px + cw * .02}" y="${py - ch + cw * .55}" width="${cw * .38}" height="${cw * .2}" rx="${cw * .1}" fill="#1c1d21"/></g></g></g>`;
     svg.innerHTML =
       `<defs><linearGradient id="gsky" x2="0" y2="1"><stop offset="0" stop-color="#3e6fa8"/><stop offset="1" stop-color="#a9c6e2"/></linearGradient>` +
       `<linearGradient id="cap" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9bdc4"/></linearGradient></defs>` +
       `<rect width="${W}" height="${groundY}" fill="url(#gsky)"/>` +
       cloud(W * .14, hudBottom + 34, 16) + cloud(W * .47, hudBottom + 22, 12) + cloud(W * .74, hudBottom + 46, 14) +
       `<path d="${hill(H * .2, H * .04, .009, 1)}" fill="#86a9cb"/><path d="${hill(H * .1, H * .035, .014, 3)}" fill="#6a8fb5"/>` +
-      `<rect y="${groundY}" width="${W}" height="${H - groundY}" fill="#2f3238"/>` + plats + flag + hero + marker;
+      `<rect y="${groundY}" width="${W}" height="${H - groundY}" fill="#2f3238"/>` + plats + flag + hero;
+  };
+
+  // Hop the capsule along an arc from its platform to platform `to`, then call done (which opens that page).
+  const jump = (to, done) => {
+    const lift = svg.querySelector('.lift'), shadow = svg.querySelector('.shadow');
+    if (!game || !lift || to === game.at || matchMedia('(prefers-reduced-motion: reduce)').matches) return done();
+    const [x0, y0] = game.spot(game.at), [x1, y1] = game.spot(to);
+    const ms = Math.min(800, 320 + 90 * Math.abs(to - game.at)), arc = 30 + Math.abs(y1 - y0) * .5, t0 = performance.now();
+    jumping = true;
+    let finished = false;
+    const finish = () => { if (!finished) { finished = true; jumping = false; done(); } };
+    const frame = now => {
+      const t = Math.min(1, (now - t0) / ms), dx = (x1 - x0) * t, dy = (y1 - y0) * t;
+      lift.setAttribute('transform', `translate(${dx} ${dy - arc * 4 * t * (1 - t)})`);
+      shadow.setAttribute('transform', `translate(${dx} ${dy})`);
+      if (t < 1) return requestAnimationFrame(frame);
+      setTimeout(finish, 120); // a beat on landing before the page changes
+    };
+    requestAnimationFrame(frame);
+    setTimeout(finish, ms + 400); // browsers pause animation frames in background tabs; still open the page
   };
 
   const draw = () => {
@@ -165,7 +179,7 @@
     viewButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
     if (hud) hud.hidden = view !== 'game';
     if (svg) svg.setAttribute('aria-label', view === 'game'
-      ? 'Game view: the seven stages as platforms, with your character standing on your current stage. Each platform links to its stage page.'
+      ? 'Game view: the seven stages as platforms. Your character stands on the stage you are viewing, or on your current stage on the home page. Each platform links to its stage page.'
       : sceneLabel);
     lastSel = -1;
     draw();
@@ -256,6 +270,17 @@
     }
     setTimeout(() => { btn.textContent = 'Copy'; }, 1800);
   }));
+
+  // In the Game view, a plain click on a platform makes the capsule jump there before the page opens.
+  // Ctrl, Shift, Alt and middle clicks keep the browser's own behaviour, such as opening a new tab.
+  if (svg) svg.addEventListener('click', e => {
+    const a = e.target.closest('a');
+    if (view !== 'game' || !a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (jumping) return;
+    const href = a.getAttribute('href');
+    jump([...svg.querySelectorAll('a')].indexOf(a), () => { location.href = href; });
+  });
 
   viewButtons.forEach(b => b.addEventListener('click', () => {
     view = b.dataset.view;
