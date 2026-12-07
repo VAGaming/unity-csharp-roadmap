@@ -146,9 +146,12 @@
     };
     const cloud = (cx, cy, r) => `<g fill="#fff" opacity=".7"><ellipse cx="${cx}" cy="${cy}" rx="${r * 1.6}" ry="${r * .7}"/>` +
       `<ellipse cx="${cx - r * .5}" cy="${cy - r * .35}" rx="${r * .8}" ry="${r * .6}"/><ellipse cx="${cx + r * .45}" cy="${cy - r * .45}" rx="${r * .9}" ry="${r * .7}"/></g>`;
-    let plats = '';
+    let plats = '', contact = '';
     STAGES.forEach((stage, i) => {
       const [t, f, sd, tx] = GAME_COL[stateOf(i)], x = xOf(i), h = hOf(i), top = groundY - h;
+      // Light comes from the left, so each block shades the ground to its right, across the ground's depth.
+      const L = Math.min((s - pw) * .85, h * .5);
+      contact += `<path d="M${x + pw} ${groundY}l${3 * dep} ${-3 * dep}h${L}l${-3 * dep} ${3 * dep}Z"/>`;
       // On a stage page, outline that stage's platform so a click visibly lands somewhere new.
       const ol = i === pageStage ? ' stroke="#fff" stroke-width="2.5" stroke-linejoin="round"' : '';
       plats += `<a href="${url(i)}" aria-label="Stage ${i + 1}: ${esc(stage.name)}"><title>Stage ${i + 1}: ${esc(stage.name)}</title>` +
@@ -168,11 +171,15 @@
       `<rect x="${px + cw * .02}" y="${py - ch + cw * .55}" width="${cw * .38}" height="${cw * .2}" rx="${cw * .1}" fill="#1c1d21"/></g></g></g>`;
     svg.innerHTML =
       `<defs><linearGradient id="gsky" x2="0" y2="1"><stop offset="0" stop-color="#3e6fa8"/><stop offset="1" stop-color="#a9c6e2"/></linearGradient>` +
-      `<linearGradient id="cap" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9bdc4"/></linearGradient></defs>` +
+      `<linearGradient id="cap" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9bdc4"/></linearGradient>` +
+      `<linearGradient id="gshd" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs>` +
       `<rect width="${W}" height="${groundY}" fill="url(#gsky)"/>` +
       cloud(W * .14, hudBottom + 34, 16) + cloud(W * .47, hudBottom + 22, 12) + cloud(W * .74, hudBottom + 46, 14) +
       `<path d="${hill(H * .2, H * .04, .009, 1)}" fill="#86a9cb"/><path d="${hill(H * .1, H * .035, .014, 3)}" fill="#6a8fb5"/>` +
-      `<rect y="${groundY}" width="${W}" height="${H - groundY}" fill="#2f3238"/>` + plats + flag + hero;
+      // The ground's top surface recedes behind the blocks so their back edges rest on it, then its front face.
+      `<rect y="${groundY - 3 * dep}" width="${W}" height="${3 * dep}" fill="#4a5059"/>` +
+      `<rect y="${groundY}" width="${W}" height="${H - groundY}" fill="#2f3238"/><path d="M0 ${groundY}H${W}" stroke="#5c636d"/>` +
+      `<g fill="url(#gshd)">${contact}</g>` + plats + flag + hero;
   };
 
   // Hop the capsule along an arc from its platform to platform `to`, then call done (which opens that page).
