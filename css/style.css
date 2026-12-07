@@ -44,8 +44,11 @@ button:hover{border-color:var(--mut)}
 .pager small{display:block;color:var(--mut);font-size:14px}
 .pager strong{font:800 20px/1.2 Archivo,Inter,sans-serif}
 .pager .next{margin-left:auto;text-align:right}
-.foot{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;color:var(--mut);font-size:14px;border-top:1px solid var(--rule)}
-.foot p{margin:0}
+.foot{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center;color:var(--mut);font-size:14px;border-top:1px solid var(--rule)}
+.foot p{margin:0;flex:1 1 20em}
+.foot .gh{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-10px -10px -10px auto;border-radius:8px;color:inherit}
+.foot .gh:hover{color:var(--ink);background:var(--panel)}
+.end .foot .gh:hover{color:#fff;background:#33363c}
 
 /* home: title, progress, stage list */
 .intro{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px clamp(24px,4vw,64px);align-items:end}
@@ -66,7 +69,7 @@ button:hover{border-color:var(--mut)}
 .stagelist .count{margin:4px 0 0;white-space:nowrap}
 .end{background:var(--scene);color:#ececee}
 .end a{color:#8fbaff}
-.end code{background:#33363c}
+.end :not(pre)>code{background:#33363c}
 .end ol{padding-left:22px;max-width:62ch;margin:0}
 .end li{margin:0 0 10px}
 .end .foot{color:#a4a8b0;border-color:#3a3c42;margin-top:40px;padding-top:20px}
