@@ -3,7 +3,7 @@
    PICTURE iso staircase of seven cubes; done = blue, current = lit, ahead = unlit; driven by your ticks
    COLOUR white or near-black ground, charcoal scene band, gizmo red X, green Y, blue Z; blue leads for progress, red marks "you are here"
    TYPE Archivo 800 for titles + Inter (the editor's own face) + JetBrains Mono for code
-   LAYOUT home: title + progress, scene, list of stages; stage pages: title + facts, the same scene, then sections of text beside code */
+   LAYOUT every page: the scene right under the menu, so it never moves between pages; then the title (with progress on home, facts on stages) and the content */
 
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#16171a);--ink:light-dark(#121317,#ececee);--mut:light-dark(#575b63,#a3a7af);--rule:light-dark(#e3e4e7,#2b2d32);--panel:light-dark(#f3f4f6,#1f2125);--blue:light-dark(#1a5fd0,#6fa8ff);--red:light-dark(#c62a2f,#ff6b6f);--green:light-dark(#2b7f37,#5cc66a);--scene:#25272c}
 :root[data-theme=light]{color-scheme:light}
@@ -181,11 +181,6 @@ kbd{font:600 13px 'JetBrains Mono',monospace;border:1px solid var(--rule);border
 @media(max-width:600px){
   .hud{top:44px;left:max(5vw,16px);max-width:none}
   .hud-bar{display:none}
-  .hero{display:flex;flex-direction:column}
-  .intro{display:contents}
-  .ttl{order:0;padding:24px 16px 20px}
-  .scene{order:1}
-  .prog{order:2;margin:16px}
   .stagelist li{grid-template-columns:auto minmax(0,1fr)}
   .stagelist .cube{grid-row:auto;width:40px;height:40px}
   .stagelist .count{grid-column:2;margin:0}
