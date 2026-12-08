@@ -28,7 +28,9 @@
     console.assert(boxes.map(b => b.id).join() === want, 'Checklist ids on this page do not match STAGES total', boxes.map(b => b.id));
   }
 
-  let st = [], cur = 0, lastSel = -1;
+  let st = [], cur = 0, lastSel = null;
+  const HOME = -1; // the Start spot before stage 1, where the home page puts the gizmo and the character
+  const home = `${root}index.html`;
   const svg = $('scn');
   const hud = document.querySelector('.hud');
 
@@ -63,7 +65,9 @@
   const sceneLabel = svg ? svg.getAttribute('aria-label') : '';
   let view = 'scene';
   try { if (localStorage.getItem(VIEW_KEY) === 'game') view = 'game'; } catch (e) {}
-  const COL = {done: ['#7fb2ff', '#3f7fe0', '#2c5fb0'], now: ['#eceef1', '#b7bbc2', '#8b8f97'], todo: ['#5b5e66', '#43464d', '#36383e']};
+  // Unfinished stages are grey and fill with blue from the bottom as their skills are ticked; finished ones are all blue.
+  const COL = {done: ['#7fb2ff', '#3f7fe0', '#2c5fb0'], todo: ['#5b5e66', '#43464d', '#36383e']};
+  const fillOf = i => st[i].d / st[i].n;
   // Light comes from the upper left (left faces are brighter), so shadows fall right and slightly back.
   // Screen offset of a shadow per pixel of cube height.
   const SHADOW = [.62, -.14];
@@ -85,29 +89,39 @@
   console.assert(hull([[0, 0], [2, 0], [2, 2], [0, 2], [1, 1]]).length === 4, 'hull should drop interior points');
   const stateOf = i => st[i].d === st[i].n ? 'done' : i === cur ? 'now' : 'todo';
 
-  // Scene view: the editor's iso staircase, with the move gizmo on the selected stage.
+  // Scene view: the editor's iso staircase, with the move gizmo on the selected stage, or on the Start tile at home.
   const drawScene = (W, H) => {
     const n = STAGES.length;
-    const sel = pageStage >= 0 ? pageStage : cur;
-    const mL = W * .05, s = W * .9 / n, a = Math.min(s * .4, 72, H * .14), b = a / 2, cy = H - 22 - b;
+    const sel = pageStage >= 0 ? pageStage : HOME;
+    // One extra slot on the left for the Start tile, on every page so the picture is the same everywhere.
+    const mL = W * .05, s = W * .9 / (n + 1), a = Math.min(s * .4, 72, H * .14), b = a / 2, cy = H - 22 - b;
     const narrow = s < 88, hMax = cy - b - (narrow ? 62 : 76), hMin = Math.max(14, hMax * .12);
     const hz = Math.round(H * .3), d = Math.max(16, a * .9);
-    const hOf = i => hMin + (hMax - hMin) * i / (n - 1), xOf = i => mL + s * (i + .5);
+    const hOf = i => hMin + (hMax - hMin) * i / (n - 1), xOf = i => mL + s * (i + 1.5);
     let grid = '', shade = '', blocks = '', labels = '';
     for (let c = -W / 2; c < H - hz; c += d) grid += `M0 ${hz + c}L${W} ${hz + c + W / 2}`;
     for (let c = 0; c < H - hz + W / 2; c += d) grid += `M0 ${hz + c}L${W} ${hz + c - W / 2}`;
+    const sx = xOf(HOME);
+    blocks += `<a href="${home}" data-i="${HOME}" aria-label="Home: all seven stages"><title>Home: all seven stages</title>` +
+      `<path fill="rgba(255,255,255,.08)" stroke="#c9ccd2" stroke-width="1.5" stroke-dasharray="5 4" d="M${sx} ${cy - b}L${sx + a} ${cy}L${sx} ${cy + b}L${sx - a} ${cy}Z"/></a>`;
+    labels += `<text class="${sel === HOME ? 'now' : 'todo'}" x="${sx}" y="${sel === HOME ? cy - 46 : cy - b - 12}">Start</text>`;
     STAGES.forEach((stage, i) => {
-      const k = stateOf(i), [t, l, r] = COL[k], cx = xOf(i), h = hOf(i);
+      const k = stateOf(i), [t, l, r] = COL[k === 'done' ? 'done' : 'todo'], cx = xOf(i), h = hOf(i), hf = h * fillOf(i);
       const foot = [[cx, cy - b], [cx + a, cy], [cx, cy + b], [cx - a, cy]];
       const cast = foot.map(([x, y]) => [x + h * SHADOW[0], y + h * SHADOW[1]]);
       shade += `<path d="M${hull([...foot, ...cast]).map(p => p.join(' ')).join('L')}Z"/>`;
-      blocks += `<a href="${url(i)}" aria-label="Stage ${i + 1}: ${esc(stage.name)}"><title>Stage ${i + 1}: ${esc(stage.name)}</title>` +
+      // A stage in progress fills with blue up to the share of its skills ticked, with a light line at the level.
+      const fill = k === 'done' || !hf ? '' :
+        `<path fill="${COL.done[1]}" d="M${cx - a} ${cy - hf}L${cx} ${cy + b - hf}V${cy + b}L${cx - a} ${cy}Z"/>` +
+        `<path fill="${COL.done[2]}" d="M${cx} ${cy + b - hf}L${cx + a} ${cy - hf}V${cy}L${cx} ${cy + b}Z"/>` +
+        `<path fill="none" stroke="#a9c9ff" stroke-width="1.5" d="M${cx - a} ${cy - hf}L${cx} ${cy + b - hf}L${cx + a} ${cy - hf}"/>`;
+      blocks += `<a href="${url(i)}" data-i="${i}" aria-label="Stage ${i + 1}: ${esc(stage.name)}"><title>Stage ${i + 1}: ${esc(stage.name)}</title>` +
         `<path fill="${l}" d="M${cx - a} ${cy - h}L${cx} ${cy + b - h}V${cy + b}L${cx - a} ${cy}Z"/>` +
-        `<path fill="${r}" d="M${cx} ${cy + b - h}L${cx + a} ${cy - h}V${cy}L${cx} ${cy + b}Z"/>` +
+        `<path fill="${r}" d="M${cx} ${cy + b - h}L${cx + a} ${cy - h}V${cy}L${cx} ${cy + b}Z"/>` + fill +
         `<path fill="${t}" stroke="rgba(255,255,255,.35)" d="M${cx} ${cy - b - h}L${cx + a} ${cy - h}L${cx} ${cy + b - h}L${cx - a} ${cy - h}Z"/></a>`;
       labels += `<text class="${k}" x="${cx}" y="${i === sel ? cy - h - 46 : cy - b - h - 12}">${narrow ? i + 1 : esc(stage.short)}</text>`;
     });
-    const gx = xOf(sel), gy = cy - hOf(sel);
+    const gx = xOf(sel), gy = sel === HOME ? cy : cy - hOf(sel);
     const mk = (id, c) => `<marker id="${id}" viewBox="0 0 10 10" refX="3" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="${c}"/></marker>`;
     svg.innerHTML =
       `<defs><linearGradient id="sky" x2="0" y2="1"><stop offset="0" stop-color="#3b3f47"/><stop offset="1" stop-color="#2b2d32"/></linearGradient>` +
@@ -119,7 +133,7 @@
       `<path clip-path="url(#floor)" d="${grid}" stroke="#3b3e45" fill="none"/>` +
       `<rect y="${hz}" width="${W}" height="${(H - hz) * .45}" fill="url(#fog)"/>` +
       `<g fill="url(#shd)">${shade}</g>${blocks}` +
-      `<g class="giz${lastSel >= 0 && sel !== lastSel ? ' pop' : ''}" stroke-width="3" stroke-linecap="round" aria-hidden="true">` +
+      `<g class="giz${lastSel !== null && sel !== lastSel ? ' pop' : ''}" stroke-width="3" stroke-linecap="round" aria-hidden="true">` +
       `<path d="M${gx} ${gy}l24 12" stroke="#ef5a5f" marker-end="url(#mx)"/>` +
       `<path d="M${gx} ${gy}l24 -12" stroke="#4d93ff" marker-end="url(#mz)"/>` +
       `<path d="M${gx} ${gy}v-30" stroke="#5cc66a" marker-end="url(#my)"/>` +
@@ -128,17 +142,17 @@
     lastSel = sel;
   };
 
-  // Game view: the player's camera. A side-on level of seven platforms. The capsule stands on the stage you're viewing
-  // (on the home page, your current stage) and jumps to a platform when you click it.
+  // Game view: the player's camera. A side-on level: a Start pad, then seven platforms. The capsule stands on the stage
+  // you're viewing (on the Start pad on the home page) and jumps to a platform when you click it.
   let game = null, jumping = false;
-  const GAME_COL = {done: ['#9cc4ff', '#2c5fb0', '#234c8d', '#fff'], now: ['#ffffff', '#b7bbc2', '#8b8f97', '#1c1d21'], todo: ['#6b6f77', '#43464d', '#36383e', '#d0d3d8']};
+  const GAME_COL = {done: ['#9cc4ff', '#2c5fb0', '#234c8d'], todo: ['#6b6f77', '#43464d', '#36383e']};
   const drawGame = (W, H) => {
-    const n = STAGES.length, mL = W * .05, s = W * .9 / n, pw = s * .72, dep = Math.min(10, s * .12);
+    const n = STAGES.length, mL = W * .05, s = W * .9 / (n + 1), pw = s * .72, dep = Math.min(10, s * .12), padH = 22;
     const groundY = H - 18;
     const hudBottom = hud && !hud.hidden ? hud.offsetTop + hud.offsetHeight : 44;
     // Leave room above the tallest platform for the capsule and the goal flag, clear of the HUD.
     const hMax = Math.max(48, groundY - hudBottom - 50), hMin = Math.max(24, hMax * .16);
-    const hOf = i => hMin + (hMax - hMin) * i / (n - 1), xOf = i => mL + s * i + (s - pw) / 2;
+    const hOf = i => hMin + (hMax - hMin) * i / (n - 1), xOf = i => mL + s * (i + 1) + (s - pw) / 2;
     const hill = (base, amp, f, ph) => {
       let d = `M0 ${groundY}`;
       for (let x = 0; x <= W + 8; x += 8) d += `L${x} ${(groundY - base - amp * Math.sin(x * f + ph) - amp * .5 * Math.sin(x * f * 2.7 + ph * 2)).toFixed(1)}`;
@@ -146,26 +160,43 @@
     };
     const cloud = (cx, cy, r) => `<g fill="#fff" opacity=".7"><ellipse cx="${cx}" cy="${cy}" rx="${r * 1.6}" ry="${r * .7}"/>` +
       `<ellipse cx="${cx - r * .5}" cy="${cy - r * .35}" rx="${r * .8}" ry="${r * .6}"/><ellipse cx="${cx + r * .45}" cy="${cy - r * .45}" rx="${r * .9}" ry="${r * .7}"/></g>`;
-    let plats = '', contact = '';
+    // A box standing on the ground: side face, top face, front face, optional label on the front.
+    const box = (x, h, [t, f, sd]) => {
+      const top = groundY - h;
+      return `<path fill="${sd}" d="M${x + pw} ${top}l${dep} ${-dep}V${groundY - dep}L${x + pw} ${groundY}Z"/>` +
+        `<path fill="${t}" d="M${x} ${top}l${dep} ${-dep}h${pw}l${-dep} ${dep}Z"/>` +
+        `<rect x="${x}" y="${top}" width="${pw}" height="${h}" fill="${f}"/>`;
+    };
+    // Light comes from the left, so each box shades the ground to its right. The shadow is exactly as deep as the box
+    // (front edge to back edge), and taller boxes cast longer ones, stopping short of the next box.
+    const shadowOf = (x, h) => `<path d="M${x + pw} ${groundY}l${dep} ${-dep}h${Math.min((s - pw) * .9, h * .4)}l${-dep} ${dep}Z"/>`;
+    // The Start pad: where the home page puts the capsule; clicking it goes back home.
+    const sx = xOf(HOME);
+    let contact = shadowOf(sx, padH);
+    let plats = `<a href="${home}" data-i="${HOME}" aria-label="Home: all seven stages"><title>Home: all seven stages</title>` +
+      box(sx, padH, ['#8b8f97', '#5b5e66', '#43464d']) +
+      (s < 88 ? '' : `<text class="num" x="${sx + pw / 2}" y="${groundY - 6}" fill="#fff">Start</text>`) + `</a>`;
     STAGES.forEach((stage, i) => {
-      const [t, f, sd, tx] = GAME_COL[stateOf(i)], x = xOf(i), h = hOf(i), top = groundY - h;
-      // Light comes from the left, so each block shades the ground to its right. The shadow is exactly as deep as the
-      // block (front edge to back edge), and taller blocks cast longer ones, stopping short of the next block.
-      const L = Math.min((s - pw) * .9, h * .4);
-      contact += `<path d="M${x + pw} ${groundY}l${dep} ${-dep}h${L}l${-dep} ${dep}Z"/>`;
+      const done = stateOf(i) === 'done', x = xOf(i), h = hOf(i), top = groundY - h, hf = h * fillOf(i);
+      contact += shadowOf(x, h);
+      // A stage in progress fills with blue from the bottom, up to the share of its skills ticked.
+      const fill = done || !hf ? '' :
+        `<rect x="${x}" y="${groundY - hf}" width="${pw}" height="${hf}" fill="${GAME_COL.done[1]}"/>` +
+        `<path fill="${GAME_COL.done[2]}" d="M${x + pw} ${groundY - hf}l${dep} ${-dep}V${groundY - dep}L${x + pw} ${groundY}Z"/>` +
+        `<path fill="none" stroke="#9cc4ff" stroke-width="1.5" d="M${x} ${groundY - hf}h${pw}l${dep} ${-dep}"/>`;
       // On a stage page, outline that stage's platform so a click visibly lands somewhere new.
-      const ol = i === pageStage ? ' stroke="#fff" stroke-width="2.5" stroke-linejoin="round"' : '';
-      plats += `<a href="${url(i)}" aria-label="Stage ${i + 1}: ${esc(stage.name)}"><title>Stage ${i + 1}: ${esc(stage.name)}</title>` +
-        `<path fill="${sd}"${ol} d="M${x + pw} ${top}l${dep} ${-dep}V${groundY - dep}L${x + pw} ${groundY}Z"/>` +
-        `<path fill="${t}"${ol} d="M${x} ${top}l${dep} ${-dep}h${pw}l${-dep} ${dep}Z"/>` +
-        `<rect x="${x}" y="${top}" width="${pw}" height="${h}" fill="${f}"${ol}/>` +
-        `<text class="num" x="${x + pw / 2}" y="${top + 18}" fill="${tx}">${i + 1}</text></a>`;
+      const outline = i !== pageStage ? '' :
+        `<path fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round" d="M${x} ${top}h${pw}V${groundY}H${x}Z` +
+        `M${x} ${top}l${dep} ${-dep}h${pw}l${-dep} ${dep}M${x + pw + dep} ${top - dep}V${groundY - dep}L${x + pw} ${groundY}"/>`;
+      plats += `<a href="${url(i)}" data-i="${i}" aria-label="Stage ${i + 1}: ${esc(stage.name)}"><title>Stage ${i + 1}: ${esc(stage.name)}</title>` +
+        box(x, h, GAME_COL[done ? 'done' : 'todo']) + fill + outline +
+        `<text class="num" x="${x + pw / 2}" y="${top + 18}" fill="#fff">${i + 1}</text></a>`;
     });
     const last = n - 1, fx = xOf(last) + pw * .8, fy = groundY - hOf(last) - dep / 2;
     const flag = `<g aria-hidden="true"><path d="M${fx} ${fy}V${fy - 40}" stroke="#e6e7ea" stroke-width="2.5"/><path d="M${fx} ${fy - 40}l22 7l-22 7Z" fill="#e5484d"/></g>`;
-    // Where the capsule stands on platform i: centred, or left of the flag on the last one.
-    const spot = i => [xOf(i) + pw * (i === last ? .36 : .5), groundY - hOf(i) - dep / 2];
-    const at = pageStage >= 0 ? pageStage : cur, [px, py] = spot(at), cw = Math.min(18, pw * .4), ch = cw * 2;
+    // Where the capsule stands: on the Start pad, centred on platform i, or left of the flag on the last one.
+    const spot = i => i === HOME ? [sx + pw * .5, groundY - padH - dep / 2] : [xOf(i) + pw * (i === last ? .36 : .5), groundY - hOf(i) - dep / 2];
+    const at = pageStage >= 0 ? pageStage : HOME, [px, py] = spot(at), cw = Math.min(18, pw * .4), ch = cw * 2;
     game = {spot, at};
     const hero = `<g aria-hidden="true"><ellipse class="shadow" cx="${px}" cy="${py}" rx="${cw * .75}" ry="2.5" fill="rgba(0,0,0,.3)"/><g class="lift"><g class="capsule">` +
       `<rect x="${px - cw / 2}" y="${py - ch}" width="${cw}" height="${ch}" rx="${cw / 2}" fill="url(#cap)"/>` +
@@ -214,9 +245,9 @@
     viewButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
     if (hud) hud.hidden = view !== 'game';
     if (svg) svg.setAttribute('aria-label', view === 'game'
-      ? 'Game view: the seven stages as platforms. Your character stands on the stage you are viewing, or on your current stage on the home page. Each platform links to its stage page.'
+      ? 'Game view: a Start pad and the seven stages as platforms, filled with blue as you tick off skills. Your character stands on the stage you are viewing, or on the Start pad on the home page. Each platform links to its stage page.'
       : sceneLabel);
-    lastSel = -1;
+    lastSel = null;
     draw();
   };
 
@@ -314,7 +345,7 @@
     e.preventDefault();
     if (jumping) return;
     const href = a.getAttribute('href');
-    jump([...svg.querySelectorAll('a')].indexOf(a), () => { location.href = href; });
+    jump(Number(a.dataset.i), () => { location.href = href; });
   });
 
   viewButtons.forEach(b => b.addEventListener('click', () => {

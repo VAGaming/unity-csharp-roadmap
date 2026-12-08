@@ -114,7 +114,7 @@ button:hover{border-color:var(--mut)}
 .cube{width:56px;height:56px;--ct:#5b5e66;--cl:#43464d;--cr:#36383e}
 .cube.sm{width:26px;height:26px}
 [data-state=done] .cube{--ct:#7fb2ff;--cl:#3f7fe0;--cr:#2c5fb0}
-[data-state=now] .cube,.cube.sm{--ct:#eceef1;--cl:#b7bbc2;--cr:#8b8f97}
+.cube.sm{--ct:#eceef1;--cl:#b7bbc2;--cr:#8b8f97}
 .meta{font-size:14px;color:var(--mut);margin:4px 0 8px}
 .here,.fin{display:none;font-weight:600;margin-left:8px}
 .here{color:var(--red)}
