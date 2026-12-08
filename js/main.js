@@ -133,18 +133,20 @@
       `<path clip-path="url(#floor)" d="${grid}" stroke="#3b3e45" fill="none"/>` +
       `<rect y="${hz}" width="${W}" height="${(H - hz) * .45}" fill="url(#fog)"/>` +
       `<g fill="url(#shd)">${shade}</g>${blocks}` +
-      `<g class="giz${lastSel !== null && sel !== lastSel ? ' pop' : ''}" stroke-width="3" stroke-linecap="round" aria-hidden="true">` +
+      `<g class="giz${lastSel !== null && sel !== lastSel ? ' pop' : ''}" stroke-width="3" stroke-linecap="round" aria-hidden="true"><g class="move">` +
       `<path d="M${gx} ${gy}l24 12" stroke="#ef5a5f" marker-end="url(#mx)"/>` +
       `<path d="M${gx} ${gy}l24 -12" stroke="#4d93ff" marker-end="url(#mz)"/>` +
       `<path d="M${gx} ${gy}v-30" stroke="#5cc66a" marker-end="url(#my)"/>` +
-      `<rect x="${gx - 4}" y="${gy - 4}" width="8" height="8" fill="#fff" stroke="none"/></g>` +
+      `<rect x="${gx - 4}" y="${gy - 4}" width="8" height="8" fill="#fff" stroke="none"/></g></g>` +
       `<g aria-hidden="true">${labels}</g>`;
     lastSel = sel;
+    // Where the gizmo sits on cube i (or the Start tile), for the glide when a cube is clicked.
+    scene = {pos: i => [xOf(i), i === HOME ? cy : cy - hOf(i)], sel};
   };
 
   // Game view: the player's camera. A side-on level: a Start pad, then seven platforms. The capsule stands on the stage
   // you're viewing (on the Start pad on the home page) and jumps to a platform when you click it.
-  let game = null, jumping = false;
+  let game = null, scene = null, moving = false;
   const GAME_COL = {done: ['#9cc4ff', '#2c5fb0', '#234c8d'], todo: ['#6b6f77', '#43464d', '#36383e']};
   const drawGame = (W, H) => {
     const n = STAGES.length, mL = W * .05, s = W * .9 / (n + 1), pw = s * .72, dep = Math.min(10, s * .12), padH = 22;
@@ -214,24 +216,44 @@
       `<g fill="url(#gshd)">${contact}</g>` + plats + flag + hero;
   };
 
-  // Hop the capsule along an arc from its platform to platform `to`, then call done (which opens that page).
-  const jump = (to, done) => {
-    const lift = svg.querySelector('.lift'), shadow = svg.querySelector('.shadow');
-    if (!game || !lift || to === game.at || matchMedia('(prefers-reduced-motion: reduce)').matches) return done();
-    const [x0, y0] = game.spot(game.at), [x1, y1] = game.spot(to);
-    const ms = Math.min(800, 320 + 90 * Math.abs(to - game.at)), arc = 30 + Math.abs(y1 - y0) * .5, t0 = performance.now();
-    jumping = true;
+  // Run frame(t) for t from 0 to 1 over ms milliseconds, then call done once (which opens the clicked page).
+  const animate = (ms, frame, done) => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return done();
+    moving = true;
     let finished = false;
-    const finish = () => { if (!finished) { finished = true; jumping = false; done(); } };
-    const frame = now => {
-      const t = Math.min(1, (now - t0) / ms), dx = (x1 - x0) * t, dy = (y1 - y0) * t;
-      lift.setAttribute('transform', `translate(${dx} ${dy - arc * 4 * t * (1 - t)})`);
-      shadow.setAttribute('transform', `translate(${dx} ${dy})`);
-      if (t < 1) return requestAnimationFrame(frame);
+    const finish = () => { if (!finished) { finished = true; moving = false; done(); } };
+    const t0 = performance.now();
+    const step = now => {
+      const t = Math.min(1, (now - t0) / ms);
+      frame(t);
+      if (t < 1) return requestAnimationFrame(step);
       setTimeout(finish, 120); // a beat on landing before the page changes
     };
-    requestAnimationFrame(frame);
+    requestAnimationFrame(step);
     setTimeout(finish, ms + 400); // browsers pause animation frames in background tabs; still open the page
+  };
+
+  // Game view: hop the capsule along an arc from its platform to platform `to`.
+  const jump = (to, done) => {
+    const lift = svg.querySelector('.lift'), shadow = svg.querySelector('.shadow');
+    if (!game || !lift || to === game.at) return done();
+    const [x0, y0] = game.spot(game.at), [x1, y1] = game.spot(to), arc = 30 + Math.abs(y1 - y0) * .5;
+    animate(Math.min(800, 320 + 90 * Math.abs(to - game.at)), t => {
+      const dx = (x1 - x0) * t, dy = (y1 - y0) * t;
+      lift.setAttribute('transform', `translate(${dx} ${dy - arc * 4 * t * (1 - t)})`);
+      shadow.setAttribute('transform', `translate(${dx} ${dy})`);
+    }, done);
+  };
+
+  // Scene view: glide the gizmo to cube `to` (or the Start tile), easing in and out like a camera move in the editor.
+  const glide = (to, done) => {
+    const g = svg.querySelector('.giz .move');
+    if (!scene || !g || to === scene.sel) return done();
+    const [x0, y0] = scene.pos(scene.sel), [x1, y1] = scene.pos(to);
+    animate(Math.min(700, 300 + 70 * Math.abs(to - scene.sel)), t => {
+      const e = t < .5 ? 2 * t * t : 1 - ((2 - 2 * t) ** 2) / 2;
+      g.setAttribute('transform', `translate(${(x1 - x0) * e} ${(y1 - y0) * e})`);
+    }, done);
   };
 
   const draw = () => {
@@ -337,15 +359,15 @@
     setTimeout(() => { btn.textContent = 'Copy'; }, 1800);
   }));
 
-  // In the Game view, a plain click on a platform makes the capsule jump there before the page opens.
+  // A plain click on a platform or cube moves the capsule (Game) or the gizmo (Scene) there before the page opens.
   // Ctrl, Shift, Alt and middle clicks keep the browser's own behaviour, such as opening a new tab.
   if (svg) svg.addEventListener('click', e => {
     const a = e.target.closest('a');
-    if (view !== 'game' || !a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    if (jumping) return;
+    if (moving) return;
     const href = a.getAttribute('href');
-    jump(Number(a.dataset.i), () => { location.href = href; });
+    (view === 'game' ? jump : glide)(Number(a.dataset.i), () => { location.href = href; });
   });
 
   viewButtons.forEach(b => b.addEventListener('click', () => {
