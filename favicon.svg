@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="2 2.25 36 36">
+  <!-- The menu's logo cube in the blue of finished cubes: the logo's greys fade out on light browser tabs. -->
+  <path fill="#7fb2ff" d="M20 3 37 11.5 20 20 3 11.5Z"/>
+  <path fill="#3f7fe0" d="M3 11.5 20 20V37.5L3 29Z"/>
+  <path fill="#2c5fb0" d="M37 11.5 20 20V37.5L37 29Z"/>
+</svg>

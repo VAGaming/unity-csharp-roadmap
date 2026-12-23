@@ -151,7 +151,8 @@ button:hover{border-color:var(--mut)}
 .idea{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px clamp(24px,4vw,56px);padding:24px 0;border-top:1px solid var(--rule)}
 .ideas{margin-top:24px}
 .idea h3{margin-bottom:8px}
-.codebox{background:#1c1d21;color:#e6e7ea;border-radius:12px;overflow:hidden;align-self:start}
+/* dark in both themes, so its scrollbar has to be dark too */
+.codebox{color-scheme:dark;background:#1c1d21;color:#e6e7ea;border-radius:12px;overflow:hidden;align-self:start}
 .codebar{display:flex;justify-content:space-between;align-items:center;padding-left:16px;background:#2a2c31;color:#b5b8be;font:13px 'JetBrains Mono',monospace}
 .codebar button{background:transparent;color:#fff;border:0;border-left:1px solid #3a3c42;border-radius:0}
 pre{margin:0;padding:16px 18px;overflow-x:auto;font:14px/1.6 'JetBrains Mono',ui-monospace,monospace}

@@ -22,6 +22,7 @@ A Unity Scene-view style picture shows the stages as a staircase of cubes. Cubes
 
 - `index.html`: the home page with overall progress and the list of stages
 - `stages/`: one page per stage
+- `favicon.svg`: the icon in the browser tab
 - `css/style.css`: styles shared by every page
 - `js/main.js`: progress tracking, the Scene picture, code highlighting and Copy buttons
 
