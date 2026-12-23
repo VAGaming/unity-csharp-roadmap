@@ -201,7 +201,7 @@ health.Changed += value => Console.WriteLine($"Health: {value}");</code></pre></
   <div class="grid2">
    <div><h3>Copying instead of typing</h3><p>Reading code feels like learning but mostly isn't. Type every example yourself and change one thing before moving on.</p></div>
    <div><h3>Integer division</h3><p><code>5 / 2</code> is <code>2</code> because both sides are integers. Write <code>5 / 2f</code>, or cast one side, to get 2.5.</p></div>
-   <div><h3>Comparing floats with ==</h3><p><code>0.1f + 0.2f</code> isn't exactly <code>0.3f</code>. Compare with a small tolerance; in Unity, use <code>Mathf.Approximately</code>.</p></div>
+   <div><h3>Comparing floats with ==</h3><p><code>0.1f + 0.6f</code> isn't exactly <code>0.7f</code>. Compare with a small tolerance; in Unity, use <code>Mathf.Approximately</code>.</p></div>
    <div><h3>Off-by-one loops</h3><p>Arrays start at 0, so the last index is <code>Length - 1</code>. Use <code>foreach</code> when you don't need the index.</p></div>
    <div><h3>Ignoring null</h3><p><code>NullReferenceException</code> will be the error you see most in Unity too. Read the stack trace to find the line, then ask which variable was never assigned.</p></div>
    <div><h3>Making everything public</h3><p>It silences errors now and causes bugs later. Start with <code>private</code> and open up only what other classes need.</p></div>

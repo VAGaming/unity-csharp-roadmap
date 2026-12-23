@@ -188,7 +188,8 @@ kbd{font:600 13px 'JetBrains Mono',monospace;border:1px solid var(--rule);border
   table{font-size:14px}
   .stack thead{display:none}
   .stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}
-  .stack td{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px;border:0;padding:3px 0;white-space:normal}
-  .stack td::before{content:attr(data-l);color:var(--mut);font-weight:500}
+  /* the label is positioned beside the cell: a grid here would split keys and code out of their sentence */
+  .stack td{display:block;position:relative;border:0;padding:3px 0 3px calc(6.5em + 8px);white-space:normal}
+  .stack td::before{content:attr(data-l);position:absolute;left:0;color:var(--mut);font-weight:500}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.giz.pop{animation:none}.capsule{animation:none}.bar i{transition:none}}

@@ -18,7 +18,8 @@
   const esc = t => String(t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 
   let saved = {};
-  const load = () => { try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { saved = {}; } };
+  // With nothing readable stored (storage blocked, say), keep this page's own ticks instead of dropping them.
+  const load = () => { try { saved = JSON.parse(localStorage.getItem(KEY)) || saved; } catch (e) {} };
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} };
   load();
 
@@ -309,13 +310,16 @@
   const syncBoxes = () => boxes.forEach(bx => { bx.checked = !!saved[bx.id]; });
   syncBoxes();
   boxes.forEach(bx => bx.addEventListener('change', () => {
+    load(); // another tab may have saved ticks since this page opened, and save() writes the whole list
     if (bx.checked) saved[bx.id] = 1; else delete saved[bx.id];
     save();
     update();
   }));
 
-  // Coming back with the Back button restores the old page from cache, so re-read ticks made on other pages.
-  window.addEventListener('pageshow', e => { if (e.persisted) { load(); syncBoxes(); update(); } });
+  // Ticks also change outside this page: in another open tab, or on later pages before the Back button restores this one.
+  const resync = () => { load(); syncBoxes(); update(); };
+  window.addEventListener('storage', e => { if (e.key === KEY) resync(); });
+  window.addEventListener('pageshow', e => { if (e.persisted) resync(); });
 
   const reset = $('reset');
   if (reset) {
